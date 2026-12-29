@@ -45,6 +45,7 @@ public sealed class ServerTests : IDisposable
     [InlineData(
         """{"model":"fast","messages":[{"role":"user","content":"a"}],"max_tokens":9}""", 400, "invalid_request")]
     [InlineData("""{"model":"fast","messages":[]}""", 400, "invalid_request")]
+    [InlineData("""{"model":"fast","messages":[null]}""", 400, "invalid_request")]
     [InlineData("""{"model":"nope","messages":[{"role":"user","content":"hi"}]}""", 403, "model_not_allowed")]
     public async Task Mistakes_are_explained_without_a_stack_trace(string body, int expected, string code)
     {

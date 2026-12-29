@@ -26,7 +26,8 @@ public sealed record ChatRequest(
         if (string.IsNullOrWhiteSpace(Model)) return "Say which model to use.";
         if (MaxTokens is < 1 or > LongestReply) return $"maxTokens must be between 1 and {LongestReply}.";
         if (Messages.Count is 0 or > MostMessages) return $"Send between 1 and {MostMessages} messages.";
-        if (Messages.Any(m => m.Role is not ("user" or "assistant"))) return "Each role must be user or assistant.";
+        // JSON can hold a null here, whatever the type says.
+        if (Messages.Any(m => m?.Role is not ("user" or "assistant"))) return "Each role must be user or assistant.";
         if (Messages.Any(m => string.IsNullOrWhiteSpace(m.Content))) return "Each message needs some content.";
         if (Messages[^1].Role != "user") return "The last message must come from the user.";
         var length = (System?.Length ?? 0) + Messages.Sum(m => m.Content.Length);
