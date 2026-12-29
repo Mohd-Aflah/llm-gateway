@@ -4,7 +4,7 @@ One HTTP address that applications call instead of calling language model provid
 
 ![LLM Gateway screenshot](docs/screenshot.png)
 
-**Live demo:** https://mohd-aflah.github.io/llm-gateway/
+**Live demo:** https://gateway.aflah.xyz/
 
 ## Features
 
@@ -19,7 +19,7 @@ One HTTP address that applications call instead of calling language model provid
 
 ## Run it
 
-The [live demo](https://mohd-aflah.github.io/llm-gateway/) runs the gateway in your browser with three simulated providers. No model is called.
+The [live demo](https://gateway.aflah.xyz/) runs the gateway in your browser with three simulated providers. No model is called.
 
 To run the server you need the .NET 11 SDK, and Node.js 20 or newer for the dashboard:
 
