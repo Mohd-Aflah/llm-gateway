@@ -7,16 +7,13 @@ import type { AppStatus, Status } from './types';
 
 interface Props {
   status: Status;
-  link: Link;
+  /** Only a server lets applications be added and removed. */
+  addApp?: Link['addApp'];
+  removeApp?: (id: string, name: string) => Promise<void>;
   refresh: () => Promise<void>;
 }
 
-export function Apps({ status, link, refresh }: Props) {
-  const remove = async (id: string) => {
-    await link.removeApp?.(id);
-    await refresh();
-  };
-
+export function Apps({ status, addApp, removeApp, refresh }: Props) {
   return (
     <section>
       <h2>Budgets today</h2>
@@ -26,14 +23,14 @@ export function Apps({ status, link, refresh }: Props) {
       </p>
       {status.apps.map((app) => (
         <Budget key={app.id} app={app}>
-          {link.removeApp && (
-            <button type="button" className="quiet" onClick={() => void remove(app.id)}>
+          {removeApp && (
+            <button type="button" className="quiet" onClick={() => void removeApp(app.id, app.policy.name)}>
               Remove {app.policy.name}
             </button>
           )}
         </Budget>
       ))}
-      {link.addApp && <AddApp models={status.routes.map((r) => r.name)} add={link.addApp} refresh={refresh} />}
+      {addApp && <AddApp models={status.routes.map((r) => r.name)} add={addApp} refresh={refresh} />}
     </section>
   );
 }

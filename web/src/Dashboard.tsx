@@ -15,6 +15,7 @@ const IDLE_MS = 1000;
 
 export function Dashboard({ link }: { link: Link }) {
   const [status, setStatus] = useState<Status>();
+  const [outage, setOutage] = useState('');
   const [problem, setProblem] = useState('');
   const [chosen, setChosen] = useState('');
   const [replies, setReplies] = useState<Record<string, string>>({});
@@ -23,24 +24,29 @@ export function Dashboard({ link }: { link: Link }) {
   const refresh = useCallback(async () => {
     try {
       setStatus(await link.status());
-      setProblem('');
+      setOutage('');
     } catch (error) {
-      setProblem(`The gateway does not answer. ${(error as Error).message}`);
+      setOutage(`The gateway does not answer. ${(error as Error).message}`);
     }
   }, [link]);
 
   useEffect(() => {
     let timer = 0;
+    let stopped = false;
     const tick = async () => {
       await refresh();
-      timer = window.setTimeout(tick, waiting.current ? BUSY_MS : IDLE_MS);
+      if (!stopped) timer = window.setTimeout(tick, waiting.current ? BUSY_MS : IDLE_MS);
     };
     void tick();
-    return () => clearTimeout(timer);
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+    };
   }, [refresh]);
 
   const send = async (sender: string, request: ChatRequest) => {
     setChosen('');
+    setProblem('');
     waiting.current++;
     try {
       const work = link.send(sender, request);
@@ -57,10 +63,18 @@ export function Dashboard({ link }: { link: Link }) {
     }
   };
 
-  const simulate = async (provider: string, settings: Simulation) => {
-    await link.simulate(provider, settings).catch((error: Error) => setProblem(error.message));
+  const change = async (work: Promise<void>) => {
+    setProblem('');
+    await work.catch((error: Error) => setProblem(error.message));
     await refresh();
   };
+
+  const simulate = (provider: string, settings: Simulation) => change(link.simulate(provider, settings));
+  const removeApp =
+    link.removeApp &&
+    (async (id: string, name: string) => {
+      if (confirm(`Remove ${name}? Its key stops working at once.`)) await change(link.removeApp!(id));
+    });
 
   const reset =
     link.reset &&
@@ -68,10 +82,11 @@ export function Dashboard({ link }: { link: Link }) {
       link.reset!();
       setReplies({});
       setChosen('');
+      setProblem('');
       void refresh();
     });
 
-  if (!status) return <p role="status">{problem || 'Reading the panel'}</p>;
+  if (!status) return <p role="status">{outage || 'Reading the panel'}</p>;
 
   const shown: Running | UsageRecord | undefined =
     status.recent.find((record) => record.id === chosen) ?? status.running[0] ?? status.recent[0];
@@ -79,9 +94,9 @@ export function Dashboard({ link }: { link: Link }) {
   return (
     <>
       <Panel status={status} shown={shown} simulate={simulate} />
-      {problem && (
+      {(outage || problem) && (
         <p className="problem" role="alert">
-          {problem}
+          {outage || problem}
         </p>
       )}
       <div className="desk">
@@ -95,7 +110,7 @@ export function Dashboard({ link }: { link: Link }) {
         />
         <Decisions request={shown} reply={shown && replies[shown.id]} />
       </div>
-      <Apps status={status} link={link} refresh={refresh} />
+      <Apps status={status} addApp={link.addApp} removeApp={removeApp} refresh={refresh} />
       <Register records={status.recent} shown={shown?.id} choose={setChosen} />
       <Measured />
     </>

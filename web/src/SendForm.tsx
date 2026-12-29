@@ -49,10 +49,11 @@ export function SendForm({ status, byKey, send, choose, simulate, reset }: Props
 
   const burst = async () => {
     const sent = await Promise.all(Array.from({ length: BURST }, (_, i) => ask(`${message} (copy ${i + 1})`)));
-    const refused = sent.filter((one) => one && !one.answered);
-    setSummary(`${BURST - refused.length} answered and ${refused.length} refused or failed.`);
+    const answered = sent.filter((one) => one?.answered).length;
+    setSummary(`${answered} answered and ${BURST - answered} refused or failed.`);
     // A refusal says more than one more answer, so it goes on the panel.
-    if (refused[0]) choose(refused[0].id);
+    const refused = sent.find((one) => one && !one.answered);
+    if (refused) choose(refused.id);
   };
 
   const twice = async () => {
