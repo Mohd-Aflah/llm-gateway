@@ -8,23 +8,25 @@ using Microsoft.Data.Sqlite;
 namespace Gateway.Server;
 
 /// <summary>
-/// The file is locked while the server runs, because two gateways sharing it would each spend the full budget.
+/// A lock file is held while the server runs, because two gateways sharing a database would each spend the full
+/// budget.
 /// Money is stored as text, since SQLite has no exact decimal type.
 /// </summary>
 public sealed class SqliteStore : IGatewayStore, IDisposable
 {
     private const int MostRecords = 100_000;
     private readonly Lock gate = new();
+    private readonly FileStream ownership;
     private readonly SqliteConnection connection;
     private int sinceCleaning;
 
     public SqliteStore(string path)
     {
-        var options = new SqliteConnectionStringBuilder { DataSource = path, Pooling = false, DefaultTimeout = 2 };
+        ownership = Claim(path);
+        var options = new SqliteConnectionStringBuilder { DataSource = path, Pooling = false };
         connection = new SqliteConnection(options.ToString());
         connection.Open();
         Run("""
-            PRAGMA locking_mode = EXCLUSIVE;
             PRAGMA journal_mode = WAL;
             PRAGMA synchronous = NORMAL;
             CREATE TABLE IF NOT EXISTS apps (id TEXT PRIMARY KEY, key_hash TEXT NOT NULL, policy TEXT NOT NULL);
@@ -80,7 +82,23 @@ public sealed class SqliteStore : IGatewayStore, IDisposable
         row => JsonSerializer.Deserialize(row.GetString(0), GatewayJson.Default.UsageRecord)!,
         ("$count", count));
 
-    public void Dispose() => connection.Dispose();
+    public void Dispose()
+    {
+        connection.Dispose();
+        ownership.Dispose();
+    }
+
+    private static FileStream Claim(string path)
+    {
+        try
+        {
+            return new FileStream(path + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+        }
+        catch (IOException error)
+        {
+            throw new InvalidOperationException($"{path} cannot be used. Is another gateway running on it?", error);
+        }
+    }
 
     private static string Text(DateOnly day) => day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 

@@ -1,6 +1,5 @@
 using Gateway.Core;
 using Gateway.Server;
-using Microsoft.Data.Sqlite;
 
 namespace Gateway.Tests;
 
@@ -48,8 +47,10 @@ public sealed class StoreTests : IDisposable
     [Fact]
     public void A_second_gateway_cannot_share_the_file()
     {
-        using var store = new SqliteStore(Database);
-        Assert.Throws<SqliteException>(() => new SqliteStore(Database));
+        var store = new SqliteStore(Database);
+        Assert.Throws<InvalidOperationException>(() => new SqliteStore(Database));
+        store.Dispose();
+        new SqliteStore(Database).Dispose();
     }
 
     [Fact]

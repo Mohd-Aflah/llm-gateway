@@ -5,6 +5,7 @@ web/dist/
 web/public/engine/
 web/public/measurements.json
 *.db
+*.db.lock
 *.db-shm
 *.db-wal
 .env

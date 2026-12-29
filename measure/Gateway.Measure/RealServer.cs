@@ -22,6 +22,7 @@ public sealed class RealServer : IDisposable
     {
         factory = new WebApplicationFactory<SqliteStore>().WithWebHostBuilder(host =>
         {
+            host.UseContentRoot(folder);
             host.ConfigureLogging(logging => logging.ClearProviders());
             host.ConfigureTestServices(services =>
             {

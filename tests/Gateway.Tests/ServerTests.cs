@@ -50,7 +50,8 @@ public sealed class ServerTests : IDisposable
     {
         var (status, answer) = await Call("POST", "/v1/chat", await AddApp(), body);
         Assert.Equal((expected, code), ((int)status, Code(answer)));
-        Assert.DoesNotContain(" at ", answer.GetRawText());
+        Assert.DoesNotContain("Exception", answer.GetRawText());
+        Assert.DoesNotContain("   at ", answer.GetRawText());
     }
 
     [Fact]

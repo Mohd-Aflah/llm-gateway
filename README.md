@@ -75,7 +75,7 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 - The Claude connection is tested against a stand-in and has not been run with a real API key
 - The budget guarantee depends on correct prices in the settings, and on a token never standing for less than one byte of text
 - Calls that time out count at their highest possible cost, so a slow provider can use up a budget faster than its real bill
-- Run one gateway for each database. The file is locked, so a second one will not start on it
+- Run one gateway for each database. A lock file stops a second one from starting on it
 - A power cut can lose the last few entries in the database. A crash of the program alone does not
 - Saved answers, rate limits and breaker states are kept in memory, so a restart clears them
 - Two identical requests at the same moment are both sent, because neither has a saved answer yet
