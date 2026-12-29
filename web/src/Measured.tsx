@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { Measurements, Spread } from './types';
 
-const range = ([low, high]: [number, number], digits: number) => `${low.toFixed(digits)} to ${high.toFixed(digits)}`;
+const range = ([low, high]: [number, number]) => `${low.toFixed(3)} to ${high.toFixed(3)}`;
 const percent = (share: number) => `${(100 * share).toFixed(1)}%`;
 
 export function Measured() {
@@ -85,10 +85,10 @@ function SpreadRow({ name, spread }: { name: string; spread: Spread }) {
     <tr>
       <th scope="row">{name}</th>
       <td>
-        {spread.median.toFixed(2)} ms ({range(spread.medianRange, 2)})
+        {spread.median.toFixed(3)} ms ({range(spread.medianRange)})
       </td>
       <td>
-        {spread.slow.toFixed(2)} ms ({range(spread.slowRange, 2)})
+        {spread.slow.toFixed(3)} ms ({range(spread.slowRange)})
       </td>
     </tr>
   );

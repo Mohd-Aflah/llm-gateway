@@ -415,6 +415,9 @@ footer a {
   .budget button {
     grid-column: 1;
   }
+  .scroll:not(.register) table {
+    white-space: normal;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .track.waiting rect {

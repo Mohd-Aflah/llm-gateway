@@ -153,7 +153,7 @@ export function Panel({ status, shown, simulate }: Props) {
           <ProviderEnd
             key={provider.name}
             provider={provider}
-            place={order.indexOf(provider.name)}
+            place={shown && placeName(order.indexOf(provider.name))}
             simulate={simulate}
           />
         ))}
@@ -169,11 +169,14 @@ function describe(shown: Running | UsageRecord | undefined, path: ReturnType<typ
   return `${shown.app} asked for ${shown.model}. The gateway called ${called}. ${end}.`;
 }
 
-const ORDER = ['Tried first', 'Tried second', 'Tried third'];
+const ORDER = ['First choice', 'Second choice', 'Third choice'];
+
+const placeName = (place: number) => (place < 0 ? 'Not on this route' : (ORDER[place] ?? `Choice ${place + 1}`));
 
 interface EndProps {
   provider: ProviderStatus;
-  place: number;
+  /** Its place on the route, once there is a request to show. */
+  place?: string;
   simulate: Props['simulate'];
 }
 
@@ -187,7 +190,7 @@ function ProviderEnd({ provider, place, simulate }: EndProps) {
         {settings && <small>simulated</small>}
       </h3>
       <p>
-        {providerNow(provider)}. {place < 0 ? 'Not on this route' : (ORDER[place] ?? `Place ${place + 1} to be tried`)}.
+        {providerNow(provider)}. {place && `${place}.`}
       </p>
       {settings && (
         <select

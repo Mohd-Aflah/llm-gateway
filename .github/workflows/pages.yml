@@ -9,14 +9,11 @@ on:
     types: [completed]
 permissions: {}
 concurrency: pages
-defaults:
-  run:
-    shell: bash -eo pipefail -c "bash -eo pipefail {0} 2>&1 | tee -a /tmp/log"
 jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -40,16 +37,3 @@ jobs:
           path: web/dist
       - id: site
         uses: actions/deploy-pages@v4
-      - if: always()
-        shell: bash
-        run: |
-          (echo "${{ github.sha }} ${{ job.status }}"; tail -n 150 /tmp/log) > /tmp/pages.txt
-          for try in 1 2 3 4 5; do
-            rm -rf /tmp/copy && git clone -q "$PWD" /tmp/copy && cd /tmp/copy
-            git config user.name "Mohammed Aflah"
-            git config user.email "mohdaflah77@gmail.com"
-            git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
-            if git fetch -q origin ci-log; then git checkout -qf FETCH_HEAD; else git checkout -q --orphan ci-log && git rm -rqf .; fi
-            cp /tmp/pages.txt . && git add pages.txt && git commit -qm "Log" && git push -q origin HEAD:refs/heads/ci-log && break
-            cd - && sleep $((RANDOM % 6 + 2))
-          done

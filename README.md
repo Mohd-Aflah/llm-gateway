@@ -46,7 +46,27 @@ dotnet run --project src/Gateway.Server --environment Claude
 
 ## Measured
 
-The first measurements are being made on GitHub.
+Run on GitHub on 2026-12-29 (4 processors, Ubuntu 26.04.1 LTS, .NET 11.0.1). Brackets hold the 95% range. The numbers are in `results/measurements.json`.
+
+**Time added to each request.** 10,000 pairs of calls, one at a time, to a stand-in provider that answers at once.
+
+| Call | Median | 95th percentile |
+|---|---|---|
+| Directly to the provider | 0.073 ms (0.072 to 0.073) | 0.180 ms (0.178 to 0.182) |
+| Through the gateway | 0.314 ms (0.312 to 0.315) | 0.690 ms (0.679 to 0.707) |
+| Added by the gateway | 0.240 ms (0.239 to 0.241) | 0.523 ms (0.514 to 0.531) |
+| Inside the gateway's own code, without HTTP | 0.077 ms (0.076 to 0.077) | 0.134 ms (0.131 to 0.138) |
+
+The median added time was 0.222 to 0.462 ms across the 5 rounds. The first round was the slowest, even after its warm-up calls.
+
+**Budget under a burst.** 300 trials, each with 100 callers starting at the same moment and trying 8 times, on a budget for 10 calls at their highest cost. The provider keeps its own bill.
+
+| Method | Trials that overspent | Middle bill, share of the budget | Highest bill, share of the budget |
+|---|---|---|---|
+| This gateway | 0 of 300 (0.0% to 1.3%) | 90.3% | 99.0% |
+| Check first, add the cost afterwards | 300 of 300 (98.7% to 100.0%) | 540.0% | 626.0% |
+
+The second row is a comparison without the gateway, to show that the test catches overspending. The gateway's own count was below the provider's bill in 0 of 300 trials.
 
 ## Test it
 
@@ -74,6 +94,7 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 - The Claude connection is tested against a stand-in and has not been run with a real API key
 - The budget guarantee depends on correct prices in the settings, and on a token never standing for less than one byte of text
+- Money set aside for running calls cannot be used by others, so in a burst some requests are refused that would have fitted at their real cost
 - Calls that time out count at their highest possible cost, so a slow provider can use up a budget faster than its real bill
 - Run one gateway for each database. A lock file stops a second one from starting on it
 - A power cut can lose the last few entries in the database. A crash of the program alone does not
