@@ -26,3 +26,10 @@ jobs:
           git commit -m "Save the latest measurements"
           git pull --rebase
           git push
+  publish:
+    needs: run
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

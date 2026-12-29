@@ -69,7 +69,7 @@ function SignIn({ open }: { open: (link: Link) => void }) {
         Admin key
         <input type="password" autoComplete="off" required value={key} onChange={(e) => setKey(e.target.value)} />
       </label>
-      <button>Open the panel</button>
+      <button type="submit">Open the panel</button>
       <p role="status">{problem || 'The key is the GATEWAY_ADMIN_KEY the server was started with.'}</p>
     </form>
   );

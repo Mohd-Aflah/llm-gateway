@@ -4,9 +4,7 @@ on:
   push:
     branches: [main]
     paths: ['web/**', 'src/Gateway.Core/**', 'src/Gateway.Browser/**', 'results/**', '.github/workflows/pages.yml']
-  workflow_run:
-    workflows: [Measure]
-    types: [completed]
+  workflow_call:
 permissions: {}
 concurrency: pages
 jobs:
