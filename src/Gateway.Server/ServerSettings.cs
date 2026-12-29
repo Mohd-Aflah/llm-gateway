@@ -6,11 +6,11 @@ namespace Gateway.Server;
 
 public sealed record ServerSettings
 {
-    /// <summary>The SQLite file, relative to the folder the server is started from.</summary>
+    /// <summary>The SQLite file. Like the dashboard, it is found from the folder with the settings file.</summary>
     public string Database { get; init; } = "gateway.db";
 
     /// <summary>The built dashboard. The server runs without it when the folder does not exist.</summary>
-    public string Dashboard { get; init; } = "web/dist";
+    public string Dashboard { get; init; } = "../../web/dist";
 
     public GatewayOptions Options { get; init; } = new();
     public Dictionary<string, SimulatedSettings> SimulatedProviders { get; init; } = [];

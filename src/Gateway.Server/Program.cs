@@ -18,7 +18,7 @@ services.AddSingleton(provider =>
 services.AddSingleton(provider =>
     new AdminKey(provider.GetRequiredService<IConfiguration>()[AdminKey.Variable]));
 services.AddSingleton<IGatewayStore>(provider =>
-    new SqliteStore(provider.GetRequiredService<ServerSettings>().Database));
+    new SqliteStore(FullPath(provider.GetRequiredService<ServerSettings>().Database)));
 services.AddSingleton<IReadOnlyList<IProvider>>(provider =>
 {
     var settings = provider.GetRequiredService<ServerSettings>();
@@ -59,9 +59,11 @@ app.Use((context, next) =>
     return next(context);
 });
 
-var dashboard = Path.GetFullPath(app.Services.GetRequiredService<ServerSettings>().Dashboard);
+var dashboard = FullPath(app.Services.GetRequiredService<ServerSettings>().Dashboard);
 if (Directory.Exists(dashboard))
     app.UseFileServer(new FileServerOptions { FileProvider = new PhysicalFileProvider(dashboard) });
 
 app.MapGateway();
-app.Run();
+await app.RunAsync();
+
+string FullPath(string path) => Path.GetFullPath(path, builder.Environment.ContentRootPath);

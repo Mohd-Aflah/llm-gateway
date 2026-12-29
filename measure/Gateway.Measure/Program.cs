@@ -24,6 +24,7 @@ var result = new
 };
 var format = new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true };
 var json = JsonSerializer.Serialize(result, format);
+Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output))!);
 await File.WriteAllTextAsync(output, json + "\n");
 Console.WriteLine(json);
 return 0;
