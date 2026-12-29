@@ -41,14 +41,14 @@ jobs:
         uses: actions/deploy-pages@v4
       - if: always()
         shell: bash
-        working-directory: .
         run: |
-          git config user.name "Mohammed Aflah"
-          git config user.email "mohdaflah77@gmail.com"
-          git fetch -q origin ci-log && git checkout -qf FETCH_HEAD || git checkout -q --orphan ci-log
-          git rm -rqf --cached . ; git clean -fdq ; mkdir -p logs
-          git show FETCH_HEAD:logs/test.txt > logs/test.txt || true
-          git show FETCH_HEAD:logs/measure.txt > logs/measure.txt || true
-          git show FETCH_HEAD:logs/pages.txt > logs/pages.txt || true
-          (echo "${{ github.sha }} ${{ job.status }}"; tail -n 150 /tmp/log) > logs/pages.txt
-          git add -f logs && git commit -qm "Log" && git push -qf origin HEAD:ci-log
+          (echo "${{ github.sha }} ${{ job.status }}"; tail -n 150 /tmp/log) > /tmp/pages.txt
+          for try in 1 2 3 4 5; do
+            rm -rf /tmp/copy && git clone -q "$PWD" /tmp/copy && cd /tmp/copy
+            git config user.name "Mohammed Aflah"
+            git config user.email "mohdaflah77@gmail.com"
+            git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+            if git fetch -q origin ci-log; then git checkout -qf FETCH_HEAD; else git checkout -q --orphan ci-log && git rm -rqf .; fi
+            cp /tmp/pages.txt . && git add pages.txt && git commit -qm "Log" && git push -q origin HEAD:refs/heads/ci-log && break
+            cd - && sleep $((RANDOM % 6 + 2))
+          done
