@@ -110,7 +110,7 @@ function AddApp({ models, add, refresh }: AddProps) {
           May use {model}
         </label>
       ))}
-      <button>Add application</button>
+      <button type="submit">Add application</button>
       <p role="status">{note}</p>
     </form>
   );

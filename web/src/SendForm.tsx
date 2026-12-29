@@ -101,7 +101,7 @@ export function SendForm({ status, byKey, send, choose, simulate, reset }: Props
         <input type="checkbox" checked={cache} onChange={(e) => setCache(e.target.checked)} />
         Accept a saved answer
       </label>
-      <button className="main" disabled={!ready}>
+      <button type="submit" className="main" disabled={!ready}>
         Send
       </button>
       <fieldset disabled={!ready}>
