@@ -1,0 +1,86 @@
+{
+  "when": "2026-12-29",
+  "machine": "4 processors, Ubuntu 26.04.1 LTS, .NET 11.0.1",
+  "overhead": {
+    "pairs": 10000,
+    "direct": {
+      "median": 0.1095,
+      "medianRange": [
+        0.1084,
+        0.1108
+      ],
+      "slow": 0.2795,
+      "slowRange": [
+        0.277,
+        0.2827
+      ]
+    },
+    "gateway": {
+      "median": 0.4329,
+      "medianRange": [
+        0.4312,
+        0.4344
+      ],
+      "slow": 0.9206,
+      "slowRange": [
+        0.913,
+        0.9271
+      ]
+    },
+    "added": {
+      "median": 0.3318,
+      "medianRange": [
+        0.3303,
+        0.3334
+      ],
+      "slow": 0.6577,
+      "slowRange": [
+        0.6512,
+        0.6663
+      ]
+    },
+    "roundMedians": [
+      0.5892,
+      0.375,
+      0.3115,
+      0.3082,
+      0.3054
+    ],
+    "inside": {
+      "median": 0.1256,
+      "medianRange": [
+        0.125,
+        0.1262
+      ],
+      "slow": 0.2584,
+      "slowRange": [
+        0.2566,
+        0.2601
+      ]
+    }
+  },
+  "burst": {
+    "trials": 300,
+    "requests": 100,
+    "budget": 0.403880,
+    "undercounted": 0,
+    "gateway": {
+      "overspent": 0,
+      "overspentRange": [
+        0,
+        0.012643429997735661
+      ],
+      "highestShare": 0.8888283648608497,
+      "medianShare": 0.563
+    },
+    "control": {
+      "overspent": 300,
+      "overspentRange": [
+        0.9873565700022643,
+        0.9999999999999999
+      ],
+      "highestShare": 5.429365157967713,
+      "medianShare": 4.47
+    }
+  }
+}
