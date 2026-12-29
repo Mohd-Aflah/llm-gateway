@@ -7,10 +7,7 @@ on:
   workflow_run:
     workflows: [Measure]
     types: [completed]
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+permissions: {}
 concurrency: pages
 defaults:
   run:
@@ -18,6 +15,10 @@ defaults:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.site.outputs.page_url }}
@@ -32,7 +33,7 @@ jobs:
         with:
           node-version: 24
       - run: bash web/engine.sh
-      - run: npm ci && npm run build:demo
+      - run: npm ci --ignore-scripts && npm run build:demo
         working-directory: web
       - uses: actions/upload-pages-artifact@v3
         with:

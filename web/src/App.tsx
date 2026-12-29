@@ -15,7 +15,7 @@ export function App() {
   useEffect(() => {
     if (!IN_PAGE) return;
     engine ??= openInPage();
-    engine.then(setLink, () =>
+    void engine.then(setLink, () =>
       setProblem('The gateway could not start in this browser. It needs WebAssembly and about 2 MB of downloads.'),
     );
   }, []);

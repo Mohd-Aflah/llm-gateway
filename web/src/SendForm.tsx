@@ -105,13 +105,13 @@ export function SendForm({ status, byKey, send, choose, simulate, reset }: Props
       </button>
       <fieldset disabled={!ready}>
         <legend>Or run an example</legend>
-        <button type="button" onClick={() => run(breakFirst)}>
+        <button type="button" onClick={() => void run(breakFirst)}>
           Break the first provider
         </button>
-        <button type="button" onClick={() => run(burst)}>
+        <button type="button" onClick={() => void run(burst)}>
           Send {BURST} requests
         </button>
-        <button type="button" onClick={() => run(twice)}>
+        <button type="button" onClick={() => void run(twice)}>
           Ask the same thing twice
         </button>
       </fieldset>

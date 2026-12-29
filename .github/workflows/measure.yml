@@ -5,8 +5,7 @@ on:
   push:
     branches: [main]
     paths: ['src/Gateway.Core/**', 'src/Gateway.Server/**', 'measure/**', '.github/workflows/measure.yml']
-permissions:
-  contents: write
+permissions: {}
 concurrency: measure
 defaults:
   run:
@@ -14,6 +13,8 @@ defaults:
 jobs:
   run:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4

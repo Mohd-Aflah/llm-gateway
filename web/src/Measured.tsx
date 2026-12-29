@@ -11,7 +11,7 @@ export function Measured() {
 
   useEffect(() => {
     if (import.meta.env.MODE !== 'demo') return;
-    fetch('./measurements.json')
+    void fetch('./measurements.json')
       .then((response) => response.json())
       .then(setFound, () => undefined);
   }, []);

@@ -118,6 +118,21 @@ public sealed class ServerTests : IDisposable
     }
 
     [Fact]
+    public async Task The_Claude_settings_add_a_model_beside_the_simulated_ones()
+    {
+        server.Dispose();
+        await using var withClaude = Start(Admin).WithWebHostBuilder(host => host.UseEnvironment("Claude"));
+        using var response = await withClaude.CreateClient().SendAsync(Request("GET", "/admin/status", Admin, null));
+        var status = await response.Content.ReadFromJsonAsync<JsonElement>();
+        var models = status.GetProperty("routes").EnumerateArray()
+            .Select(route => route.GetProperty("name").GetString());
+        Assert.Equal(["careful", "claude", "fast"], models.Order());
+        var claude = status.GetProperty("providers").EnumerateArray()
+            .Single(provider => provider.GetProperty("name").GetString() == AnthropicProvider.ProviderName);
+        Assert.Equal(JsonValueKind.Null, claude.GetProperty("simulated").ValueKind);
+    }
+
+    [Fact]
     public async Task A_page_on_another_host_name_is_turned_away()
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, "/health");

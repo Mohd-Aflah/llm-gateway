@@ -35,7 +35,7 @@ export function Dashboard({ link }: { link: Link }) {
       await refresh();
       timer = window.setTimeout(tick, waiting.current ? BUSY_MS : IDLE_MS);
     };
-    tick();
+    void tick();
     return () => clearTimeout(timer);
   }, [refresh]);
 

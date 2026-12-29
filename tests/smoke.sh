@@ -6,7 +6,7 @@ address=http://127.0.0.1:5080
 folder=$(mktemp -d)
 
 dotnet run --no-build --project src/Gateway.Server -- \
-  --Gateway:Database="$folder/gateway.db" --Gateway:Dashboard="$PWD/web/dist" &
+  --Gateway:Database="$folder/gateway.db" &
 server=$!
 trap 'kill $server; rm -r "$folder"' EXIT
 curl -s --retry 30 --retry-connrefused --retry-delay 1 -o /dev/null "$address/health"

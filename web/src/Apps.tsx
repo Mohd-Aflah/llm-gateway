@@ -12,6 +12,11 @@ interface Props {
 }
 
 export function Apps({ status, link, refresh }: Props) {
+  const remove = async (id: string) => {
+    await link.removeApp?.(id);
+    await refresh();
+  };
+
   return (
     <section>
       <h2>Budgets today</h2>
@@ -22,7 +27,7 @@ export function Apps({ status, link, refresh }: Props) {
       {status.apps.map((app) => (
         <Budget key={app.id} app={app}>
           {link.removeApp && (
-            <button type="button" className="quiet" onClick={() => link.removeApp!(app.id).then(refresh)}>
+            <button type="button" className="quiet" onClick={() => void remove(app.id)}>
               Remove {app.policy.name}
             </button>
           )}
