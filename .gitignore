@@ -1,0 +1,11 @@
+bin/
+obj/
+node_modules/
+web/dist/
+web/public/engine/
+web/public/measurements.json
+*.db
+*.db-shm
+*.db-wal
+.env
+.vs/

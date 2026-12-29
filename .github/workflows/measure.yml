@@ -1,0 +1,43 @@
+# Measures the added time and the budget under load when the gateway changes, and saves the results.
+name: Measure
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['src/Gateway.Core/**', 'src/Gateway.Server/**', 'measure/**', '.github/workflows/measure.yml']
+permissions:
+  contents: write
+concurrency: measure
+defaults:
+  run:
+    shell: bash -eo pipefail -c "bash -eo pipefail {0} 2>&1 | tee -a /tmp/log"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet run -c Release --project measure/Gateway.Measure -- results/measurements.json
+      - run: |
+          git config user.name "Mohammed Aflah"
+          git config user.email "mohdaflah77@gmail.com"
+          git add results
+          git commit -m "Save the latest measurements"
+          git pull --rebase
+          git push
+      - if: always()
+        shell: bash
+        working-directory: .
+        run: |
+          git config user.name "Mohammed Aflah"
+          git config user.email "mohdaflah77@gmail.com"
+          git fetch -q origin ci-log && git checkout -qf FETCH_HEAD || git checkout -q --orphan ci-log
+          git rm -rqf --cached . ; git clean -fdq ; mkdir -p logs
+          git show FETCH_HEAD:logs/test.txt > logs/test.txt || true
+          git show FETCH_HEAD:logs/measure.txt > logs/measure.txt || true
+          git show FETCH_HEAD:logs/pages.txt > logs/pages.txt || true
+          (echo "${{ github.sha }} ${{ job.status }}"; tail -n 150 /tmp/log) > logs/measure.txt
+          git add -f logs && git commit -qm "Log" && git push -qf origin HEAD:ci-log

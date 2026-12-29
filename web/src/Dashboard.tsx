@@ -1,0 +1,134 @@
+// The panel and everything below it. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Apps } from './Apps';
+import type { Link } from './link';
+import { Measured } from './Measured';
+import { Panel } from './Panel';
+import { Register } from './Register';
+import { dollars, outcomeName } from './route';
+import { SendForm } from './SendForm';
+import type { ChatRequest, Running, Simulation, Status, UsageRecord } from './types';
+
+const BUSY_MS = 150;
+const IDLE_MS = 1000;
+
+export function Dashboard({ link }: { link: Link }) {
+  const [status, setStatus] = useState<Status>();
+  const [problem, setProblem] = useState('');
+  const [chosen, setChosen] = useState('');
+  const [replies, setReplies] = useState<Record<string, string>>({});
+  const waiting = useRef(0);
+
+  const refresh = useCallback(async () => {
+    try {
+      setStatus(await link.status());
+      setProblem('');
+    } catch (error) {
+      setProblem(`The gateway does not answer. ${(error as Error).message}`);
+    }
+  }, [link]);
+
+  useEffect(() => {
+    let timer = 0;
+    const tick = async () => {
+      await refresh();
+      timer = window.setTimeout(tick, waiting.current ? BUSY_MS : IDLE_MS);
+    };
+    tick();
+    return () => clearTimeout(timer);
+  }, [refresh]);
+
+  const send = async (sender: string, request: ChatRequest) => {
+    setChosen('');
+    waiting.current++;
+    try {
+      const work = link.send(sender, request);
+      void refresh();
+      const sent = await work;
+      if (sent.id) setReplies((known) => ({ ...known, [sent.id]: sent.text }));
+      else setProblem(sent.text);
+      return sent;
+    } catch (error) {
+      setProblem((error as Error).message);
+    } finally {
+      waiting.current--;
+      await refresh();
+    }
+  };
+
+  const simulate = async (provider: string, settings: Simulation) => {
+    await link.simulate(provider, settings).catch((error: Error) => setProblem(error.message));
+    await refresh();
+  };
+
+  const reset =
+    link.reset &&
+    (() => {
+      link.reset!();
+      setReplies({});
+      setChosen('');
+      void refresh();
+    });
+
+  if (!status) return <p role="status">{problem || 'Reading the panel'}</p>;
+
+  const shown: Running | UsageRecord | undefined =
+    status.recent.find((record) => record.id === chosen) ?? status.running[0] ?? status.recent[0];
+
+  return (
+    <>
+      <Panel status={status} shown={shown} simulate={simulate} />
+      {problem && (
+        <p className="problem" role="alert">
+          {problem}
+        </p>
+      )}
+      <div className="desk">
+        <SendForm
+          status={status}
+          byKey={!!link.addApp}
+          send={send}
+          choose={setChosen}
+          simulate={simulate}
+          reset={reset}
+        />
+        <Decisions request={shown} reply={shown && replies[shown.id]} />
+      </div>
+      <Apps status={status} link={link} refresh={refresh} />
+      <Register records={status.recent} shown={shown?.id} choose={setChosen} />
+      <Measured />
+    </>
+  );
+}
+
+function Decisions({ request, reply }: { request?: Running | UsageRecord; reply?: string }) {
+  if (!request) {
+    return (
+      <section>
+        <h2>What the gateway decided</h2>
+        <p>Send a request. Each decision will be listed here with its reason.</p>
+      </section>
+    );
+  }
+  const done = 'outcome' in request ? request : undefined;
+  return (
+    <section>
+      <h2>What the gateway decided</h2>
+      <p className="subject">
+        {request.app} asked for “{request.model}”.{' '}
+        <strong>{done ? outcomeName(done.outcome) : 'Waiting for a provider'}</strong>
+        {done && ` in ${done.milliseconds} ms, charged ${dollars(done.cost)}`}
+      </p>
+      <ol className="steps">
+        {request.steps.map((step, i) => (
+          <li key={i} className={/Refused|Failed/.test(step.kind) ? 'bad' : undefined}>
+            <span>{step.atMs} ms</span>
+            {step.text}
+          </li>
+        ))}
+      </ol>
+      {done?.outcome === 'Answered' && reply && <blockquote>{reply}</blockquote>}
+    </section>
+  );
+}
