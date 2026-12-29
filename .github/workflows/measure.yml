@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['src/Gateway.Core/**', 'src/Gateway.Server/**', 'measure/**', '.github/workflows/measure.yml']
+    paths: ['src/Gateway.Core/**', 'src/Gateway.Server/**', 'measure/**']
 permissions: {}
 concurrency: measure
 defaults:

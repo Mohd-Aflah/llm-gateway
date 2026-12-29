@@ -48,8 +48,8 @@ export function Measured() {
       </div>
       <h3>Budget under a burst</h3>
       <p>
-        {burst.trials} trials, each with {burst.requests} requests at the same moment and a budget too small for them
-        all. The provider kept its own bill.
+        {burst.trials} trials, each with {burst.callers} callers starting at the same moment and trying {burst.turns}{' '}
+        times, on a budget too small for them all. The provider kept its own bill.
       </p>
       <div className="scroll">
         <table>
@@ -57,7 +57,8 @@ export function Measured() {
             <tr>
               <th>Method</th>
               <th>Trials that overspent</th>
-              <th>Highest bill, as a share of the budget</th>
+              <th>Middle bill, share of the budget</th>
+              <th>Highest bill, share of the budget</th>
             </tr>
           </thead>
           <tbody>
@@ -68,6 +69,7 @@ export function Measured() {
                   {burst[method].overspent} of {burst.trials} ({percent(burst[method].overspentRange[0])} to{' '}
                   {percent(burst[method].overspentRange[1])})
                 </td>
+                <td>{percent(burst[method].medianShare)}</td>
                 <td>{percent(burst[method].highestShare)}</td>
               </tr>
             ))}

@@ -12,7 +12,7 @@ public sealed record OverheadResult(
 public static class Overhead
 {
     private const int Rounds = 5;
-    private const int WarmUp = 1_000;
+    private const int WarmUp = 5_000;
     private const int PairsPerRound = 2_000;
     private static readonly ChatRequest Request = new(
         "test", [new("user", new string('a', 1_000))], MaxTokens: 100, Cache: false);

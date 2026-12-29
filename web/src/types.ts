@@ -112,7 +112,8 @@ export interface Measurements {
   overhead: { pairs: number; direct: Spread; gateway: Spread; added: Spread; roundMedians: number[]; inside: Spread };
   burst: {
     trials: number;
-    requests: number;
+    callers: number;
+    turns: number;
     budget: number;
     gateway: { overspent: number; overspentRange: [number, number]; highestShare: number; medianShare: number };
     control: { overspent: number; overspentRange: [number, number]; highestShare: number; medianShare: number };

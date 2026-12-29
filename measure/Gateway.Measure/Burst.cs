@@ -1,6 +1,7 @@
 // Whether a burst of parallel requests can overspend a budget. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 
 using Gateway.Core;
+using Microsoft.AspNetCore.Http;
 
 namespace Gateway.Measure;
 
@@ -9,14 +10,18 @@ public sealed record MethodResult(int Overspent, double[] OverspentRange, double
 
 /// <param name="Undercounted">Trials where the gateway thought less was spent than the provider billed.</param>
 public sealed record BurstResult(
-    int Trials, int Requests, decimal Budget, int Undercounted, MethodResult Gateway, MethodResult Control);
+    int Trials, int Callers, int Turns, decimal Budget, int Undercounted, MethodResult Gateway, MethodResult Control);
 
 public static class Burst
 {
     private const int Trials = 300;
-    private const int Requests = 100;
+    private const int Callers = 100;
+    private const int Turns = 8;
     private const int WorstCasesInBudget = 10;
     private const int MaxTokens = 2_000;
+
+    /// <summary>Lets some calls finish first, so the next turn tries to use the last bit of the budget.</summary>
+    private static readonly TimeSpan PauseAfterRefusal = TimeSpan.FromMilliseconds(25);
 
     public static async Task<BurstResult> Measure()
     {
@@ -34,7 +39,7 @@ public static class Burst
         {
             var name = $"trial-{trial:000}-gateway";
             var (id, key) = server.AddApp(budget);
-            await Together(() => server.Send(key, Ask(name)));
+            await Together(async () => await server.Send(key, Ask(name)) == StatusCodes.Status200OK);
             withGateway.Add(standIn.BillFor(name));
             var counted = server.Gateway.Status(recent: 0).Apps.Single(app => app.Id == id).Spent;
             if (counted < standIn.BillFor(name)) undercounted++;
@@ -46,13 +51,20 @@ public static class Burst
             withoutIt.Add(standIn.BillFor(control));
         }
         return new BurstResult(
-            Trials, Requests, budget, undercounted, Judge(withGateway, budget), Judge(withoutIt, budget));
+            Trials, Callers, Turns, budget, undercounted, Judge(withGateway, budget), Judge(withoutIt, budget));
     }
 
     private static ChatRequest Ask(string bill) => new("test", [new("user", bill)], MaxTokens: MaxTokens, Cache: false);
 
-    private static Task Together(Func<Task> send) =>
-        Task.WhenAll(Enumerable.Range(0, Requests).Select(_ => Task.Run(send)));
+    /// <summary>Every caller starts at the same moment and takes several turns.</summary>
+    private static Task Together(Func<Task<bool>> send) =>
+        Task.WhenAll(Enumerable.Range(0, Callers).Select(_ => Task.Run(async () =>
+        {
+            for (var turn = 0; turn < Turns; turn++)
+            {
+                if (!await send()) await Task.Delay(PauseAfterRefusal);
+            }
+        })));
 
     private static MethodResult Judge(List<decimal> bills, decimal budget)
     {
@@ -71,20 +83,23 @@ public static class Burst
         private readonly Lock gate = new();
         private decimal spent;
 
-        public async Task Send(IProvider provider, ChatRequest request)
+        /// <summary>Returns whether there was an answer.</summary>
+        public async Task<bool> Send(IProvider provider, ChatRequest request)
         {
             lock (gate)
             {
-                if (spent >= budget) return;
+                if (spent >= budget) return false;
             }
             try
             {
                 var reply = await provider.Ask("stand-in", request, default);
                 lock (gate) spent += StandIn.Price.Of(reply.InputTokens, reply.OutputTokens);
+                return true;
             }
             catch (ProviderException)
             {
                 // Not billed, so there is nothing to add.
+                return false;
             }
         }
     }
