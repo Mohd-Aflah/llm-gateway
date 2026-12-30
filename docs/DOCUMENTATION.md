@@ -8,6 +8,7 @@
 | `src/Gateway.Server` | HTTP addresses, SQLite storage and the Claude provider |
 | `src/Gateway.Browser` | The same Core compiled to WebAssembly for the demo |
 | `web` | The React page. `npm run build` makes the dashboard, `bash web/engine.sh` and `npm run build:demo` make the demo |
+| `site` | Menu, address and chapters of the web page, and `build.mjs`, which writes the documentation pages |
 | `tests` | xUnit tests and the smoke test |
 | `measure` | The measurements |
 

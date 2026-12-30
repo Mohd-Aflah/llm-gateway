@@ -1,4 +1,4 @@
-// Turns the steps of a request into lights on the panel. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
+// Turns the steps of a request into the state of each line and check. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 
 import type { ProviderStatus, Step } from './types';
 
@@ -50,23 +50,6 @@ export function readPath(steps: Step[]): Path {
 }
 
 export type Point = [number, number];
-
-/** Places a lamp every few units along a line, turned to follow it. */
-export function lamps(points: Point[], spacing = 25) {
-  const found: { x: number; y: number; angle: number }[] = [];
-  let next = spacing / 2;
-  for (let i = 1; i < points.length; i++) {
-    const [[x1, y1], [x2, y2]] = [points[i - 1], points[i]];
-    const length = Math.hypot(x2 - x1, y2 - y1);
-    const angle = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
-    for (; next < length; next += spacing) {
-      const share = next / length;
-      found.push({ x: x1 + (x2 - x1) * share, y: y1 + (y2 - y1) * share, angle });
-    }
-    next -= length;
-  }
-  return found;
-}
 
 export function providerNow(provider: ProviderStatus): string {
   if (provider.state === 'HalfOpen') return 'Trial call now';

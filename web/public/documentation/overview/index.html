@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" style="--h:210">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview | LLM Gateway</title>
+<meta name="description" content="What the gateway does, why it exists and how one request passes through it.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://gateway.aflah.xyz/documentation/overview/">
+<meta property="og:title" content="Overview | LLM Gateway"><meta property="og:description" content="What the gateway does, why it exists and how one request passes through it."><meta property="og:image" content="https://gateway.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> LLM Gateway</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> LLM Gateway</a>
+  <nav aria-label="Main">
+    <div><p>Gateway</p><a href="../../" data-for="send"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></svg> Send a request</a><a href="../../#budgets" data-for="budgets"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"/></svg> Budgets</a><a href="../../#requests" data-for="requests"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z"/></svg> Requests</a></div>
+    <div><p>Proof</p><a href="../../#measured" data-for="measured"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z"/></svg> Measurements</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/llm-gateway"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>The three providers here are simulated. No model is called and no money is spent.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/" aria-current="page">Overview</a><a href="../run/">Run it</a><a href="../api/">API</a><a href="../failures/">Failures and storage</a><a href="../measurements/">Measurements</a><a href="../code/">Code and tests</a><a href="../limits/">Safety and limits</a></aside>
+<article class="prose">
+<h1>Overview</h1>
+<p class="lead">What the gateway does, why it exists and how one request passes through it.</p>
+<p>One HTTP address that applications call instead of calling language model providers directly. It checks who is asking, keeps each application inside its daily budget, and moves to another provider when one fails. Written in C# with ASP.NET Core, with a React dashboard.</p>
+<p><strong>Live:</strong> <a href="https://gateway.aflah.xyz/">https://gateway.aflah.xyz/</a> · <strong>Documentation:</strong> <a href="https://gateway.aflah.xyz/documentation/">https://gateway.aflah.xyz/documentation/</a></p>
+<div class="scroll"><table><thead><tr><th>Budgets after 40 requests at once</th><th>Measured time and budget, dark theme</th><th>Documentation in the site</th></tr></thead><tbody><tr><td><span class="" style="display:block"><img src="../img/budgets.png" alt="Budgets after 40 requests at once" loading="lazy"></span></td><td><span class="" style="display:block"><img src="../img/measurements-dark.png" alt="Measured time and budget, dark theme" loading="lazy"></span></td><td><span class="" style="display:block"><img src="../img/documentation.png" alt="Documentation in the site" loading="lazy"></span></td></tr></tbody></table></div>
+
+<h2 id="features">Features</h2>
+<ul>
+<li>Gives each application its own key, daily money budget, rate limit and list of allowed models. Only a hash of the key is stored</li>
+<li>Hides provider models behind public names such as <code>fast</code> and <code>careful</code>, and tries them in the order you set</li>
+<li>Moves to the next provider after a timeout, a 429 or a server error, but not when the request itself is wrong</li>
+<li>Leaves a provider alone after repeated failures, then sends one trial call to see if it is back</li>
+<li>Never overspends a budget when many requests arrive together: it sets aside the most a call can cost first, then keeps only the real cost</li>
+<li>Reuses the answer to an identical request, separately for each application</li>
+<li>Records every decision with its reason, without keeping what people wrote</li>
+<li>Runs in two places from the same C# code: the server, and the demo page through WebAssembly</li>
+</ul>
+
+<h2 id="how-it-works">How it works</h2>
+<p><span class="wide" style="display:block"><img src="../img/architecture.svg" alt="Architecture of LLM Gateway" loading="lazy"></span></p>
+<ol>
+<li>The key is hashed and looked up. The application must be allowed to use the model name.</li>
+<li>A token bucket checks the rate. It allows a short burst and refills steadily.</li>
+<li>If this application asked exactly the same before, the saved answer is returned at no cost.</li>
+<li>For the next provider in the list, the gateway works out the most the call can cost and sets that money aside in one locked step. If it does not fit in today&#39;s budget, the request is refused.</li>
+<li>The provider is called with a time limit. On success the real cost replaces the money set aside. On a clean failure all of it is freed and the next provider is tried.</li>
+<li>If a call was sent but no answer came back, it may still be billed, so the whole amount counts as spent.</li>
+</ol>
+<p>The rules live in <code>src/Gateway.Core</code>, which knows nothing about HTTP or files. Time and randomness are passed in, so the tests control the clock.</p>
+
+<p class="next"><span></span><a href="../run/">Next: Run it</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

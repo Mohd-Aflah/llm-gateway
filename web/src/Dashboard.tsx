@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Apps } from './Apps';
 import type { Link } from './link';
+import { Head } from './Head';
 import { Measured } from './Measured';
 import { Panel } from './Panel';
 import { Register } from './Register';
@@ -86,29 +87,35 @@ export function Dashboard({ link }: { link: Link }) {
       void refresh();
     });
 
-  if (!status) return <p role="status">{outage || 'Reading the panel'}</p>;
+  if (!status) return <p role="status">{outage || 'Reading the state of the gateway'}</p>;
 
   const shown: Running | UsageRecord | undefined =
     status.recent.find((record) => record.id === chosen) ?? status.running[0] ?? status.recent[0];
 
   return (
     <>
-      <Panel status={status} shown={shown} simulate={simulate} />
       {(outage || problem) && (
-        <p className="problem" role="alert">
+        <p className="note bad" role="alert">
           {outage || problem}
         </p>
       )}
-      <div className="desk">
-        <SendForm
-          status={status}
-          byKey={!!link.addApp}
-          send={send}
-          choose={setChosen}
-          simulate={simulate}
-          reset={reset}
-        />
-        <Decisions request={shown} reply={shown && replies[shown.id]} />
+      <div data-view="send" className="stack">
+        <Head title="Send a request">
+          Applications call one address. The gateway checks the key, the rate and the budget, then picks a model
+          provider and switches to another when one fails.
+        </Head>
+        <Panel status={status} shown={shown} simulate={simulate} />
+        <div className="desk">
+          <SendForm
+            status={status}
+            byKey={!!link.addApp}
+            send={send}
+            choose={setChosen}
+            simulate={simulate}
+            reset={reset}
+          />
+          <Decisions request={shown} reply={shown && replies[shown.id]} />
+        </div>
       </div>
       <Apps status={status} addApp={link.addApp} removeApp={removeApp} refresh={refresh} />
       <Register records={status.recent} shown={shown?.id} choose={setChosen} />
@@ -120,7 +127,7 @@ export function Dashboard({ link }: { link: Link }) {
 function Decisions({ request, reply }: { request?: Running | UsageRecord; reply?: string }) {
   if (!request) {
     return (
-      <section>
+      <section className="panel stack">
         <h2>What the gateway decided</h2>
         <p>Send a request. Each decision will be listed here with its reason.</p>
       </section>
@@ -128,7 +135,7 @@ function Decisions({ request, reply }: { request?: Running | UsageRecord; reply?
   }
   const done = 'outcome' in request ? request : undefined;
   return (
-    <section>
+    <section className="panel stack">
       <h2>What the gateway decided</h2>
       <p className="subject">
         {request.app} asked for “{request.model}”.{' '}

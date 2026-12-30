@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { dollars, lamps, outcomeName, providerNow, readPath } from './route';
+import { dollars, outcomeName, providerNow, readPath } from './route';
 import type { ProviderStatus, Step, StepKind } from './types';
 
 const steps = (...kinds: [StepKind, string?][]): Step[] =>
@@ -34,19 +34,6 @@ test('a saved answer never reaches the budget or a provider', () => {
   const path = readPath(steps(['KeyAccepted'], ['RateAccepted'], ['CacheHit']));
   expect(path.fromSaved).toBe(true);
   expect(path.checks.budget).toBe('off');
-});
-
-test('lamps keep their spacing around a corner', () => {
-  const found = lamps(
-    [
-      [0, 0],
-      [30, 0],
-      [30, 30],
-    ],
-    20,
-  );
-  expect(found.map(({ x, y }) => `${x},${y}`)).toEqual(['10,0', '30,0', '30,20']);
-  expect(found[2].angle).toBe(90);
 });
 
 test('provider and money wording', () => {

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" style="--h:210">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run it | LLM Gateway</title>
+<meta name="description" content="Start the server, add an application and send the first request.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://gateway.aflah.xyz/documentation/run/">
+<meta property="og:title" content="Run it | LLM Gateway"><meta property="og:description" content="Start the server, add an application and send the first request."><meta property="og:image" content="https://gateway.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> LLM Gateway</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> LLM Gateway</a>
+  <nav aria-label="Main">
+    <div><p>Gateway</p><a href="../../" data-for="send"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></svg> Send a request</a><a href="../../#budgets" data-for="budgets"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"/></svg> Budgets</a><a href="../../#requests" data-for="requests"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z"/></svg> Requests</a></div>
+    <div><p>Proof</p><a href="../../#measured" data-for="measured"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z"/></svg> Measurements</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/llm-gateway"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>The three providers here are simulated. No model is called and no money is spent.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/" aria-current="page">Run it</a><a href="../api/">API</a><a href="../failures/">Failures and storage</a><a href="../measurements/">Measurements</a><a href="../code/">Code and tests</a><a href="../limits/">Safety and limits</a></aside>
+<article class="prose">
+<h1>Run it</h1>
+<p class="lead">Start the server, add an application and send the first request.</p>
+<p>The <a href="https://gateway.aflah.xyz/">live demo</a> runs the gateway in your browser with three simulated providers. No model is called.</p>
+<p>To run the server you need the .NET 11 SDK, and Node.js 20 or newer for the dashboard:</p>
+<pre><code class="language-bash">cd web &amp;&amp; npm install &amp;&amp; npm run build &amp;&amp; cd ..
+export GATEWAY_ADMIN_KEY=choose-at-least-16-characters
+dotnet run --project src/Gateway.Server
+</code></pre>
+<p>Open <a href="http://localhost:5080">http://localhost:5080</a>, enter the admin key and add an application. It gets a key that is shown once. Then:</p>
+<pre><code class="language-bash">curl http://localhost:5080/v1/chat \
+  -H &quot;Authorization: Bearer gw_YOUR_KEY&quot; \
+  -d &#39;{&quot;model&quot;: &quot;fast&quot;, &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello&quot;}]}&#39;
+</code></pre>
+<p>The providers in the standard settings are simulated too. To add a real Claude model under the name <code>claude</code>, which costs money:</p>
+<pre><code class="language-bash">ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+dotnet run --project src/Gateway.Server --environment Claude
+</code></pre>
+
+<h2 id="settings">Settings</h2>
+<p>Models, prices, time limits and simulated providers are in <code>src/Gateway.Server/appsettings.json</code>. Prices are US dollars for a million tokens. <code>appsettings.Claude.json</code> adds Claude Opus 5.6 at $4 and $20. Check current prices before relying on it. That model needs 30-day data retention on the API account.</p>
+<div class="scroll"><table><thead><tr><th>Option</th><th>Standard</th><th>Meaning</th></tr></thead><tbody><tr><td><code>FailuresToOpen</code></td><td>3</td><td>Failures in a row before a provider is left alone</td></tr><tr><td><code>BreakerPause</code></td><td>30 s</td><td>How long before the trial call</td></tr><tr><td><code>CacheLifetime</code></td><td>10 min</td><td>How long an answer is reused</td></tr><tr><td><code>CacheCapacity</code></td><td>1000</td><td>How many answers are kept</td></tr><tr><td><code>KeepPrompts</code></td><td>false</td><td>Whether usage records hold the messages</td></tr></tbody></table></div>
+
+<h2 id="the-claude-provider">The Claude provider</h2>
+<p>It uses Anthropic&#39;s official C# SDK with its own retries switched off, because each attempt needs its own money set aside. Thinking counts towards <code>maxTokens</code>, so a very small limit can use it all before any text appears. The effort level is set to low. Anthropic&#39;s own fallback to another model after a refusal is not used, because that model could cost more than the amount set aside. The refusal is returned as <code>declined</code>.</p>
+
+<p class="next"><a href="../overview/">Back: Overview</a><a href="../api/">Next: API</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

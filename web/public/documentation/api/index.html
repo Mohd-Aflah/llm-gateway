@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" style="--h:210">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API | LLM Gateway</title>
+<meta name="description" content="Every address, field and error of the server.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://gateway.aflah.xyz/documentation/api/">
+<meta property="og:title" content="API | LLM Gateway"><meta property="og:description" content="Every address, field and error of the server."><meta property="og:image" content="https://gateway.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> LLM Gateway</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> LLM Gateway</a>
+  <nav aria-label="Main">
+    <div><p>Gateway</p><a href="../../" data-for="send"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></svg> Send a request</a><a href="../../#budgets" data-for="budgets"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"/></svg> Budgets</a><a href="../../#requests" data-for="requests"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z"/></svg> Requests</a></div>
+    <div><p>Proof</p><a href="../../#measured" data-for="measured"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z"/></svg> Measurements</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/llm-gateway"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>The three providers here are simulated. No model is called and no money is spent.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../api/" aria-current="page">API</a><a href="../failures/">Failures and storage</a><a href="../measurements/">Measurements</a><a href="../code/">Code and tests</a><a href="../limits/">Safety and limits</a></aside>
+<article class="prose">
+<h1>API</h1>
+<p class="lead">Every address, field and error of the server.</p>
+<h2 id="sending-a-request">Sending a request</h2>
+<p><code>POST /v1/chat</code> with the header <code>Authorization: Bearer gw_...</code></p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>model</code></td><td>A public model name from the settings</td></tr><tr><td><code>messages</code></td><td>1 to 100 messages with <code>role</code> (<code>user</code> or <code>assistant</code>) and <code>content</code>. The last one must be from the user</td></tr><tr><td><code>system</code></td><td>Optional instructions for the model</td></tr><tr><td><code>maxTokens</code></td><td>Longest reply, 1 to 16,000. Standard 1,024. It also limits the cost</td></tr><tr><td><code>cache</code></td><td><code>false</code> asks for a new answer. Standard <code>true</code></td></tr></tbody></table></div>
+<p>An unknown field is an error, so a misspelt limit is never ignored. The reply:</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;0199a1b2c3d4...&quot;,
+  &quot;model&quot;: &quot;fast&quot;,
+  &quot;text&quot;: &quot;...&quot;,
+  &quot;finish&quot;: &quot;complete&quot;,
+  &quot;answeredBy&quot;: { &quot;provider&quot;: &quot;Northgate&quot;, &quot;model&quot;: &quot;wren-small&quot; },
+  &quot;usage&quot;: { &quot;inputTokens&quot;: 21, &quot;outputTokens&quot;: 160 },
+  &quot;cost&quot;: 0.000821,
+  &quot;fromCache&quot;: false
+}
+</code></pre>
+<p><code>finish</code> is <code>complete</code>, <code>length</code> when the reply hit <code>maxTokens</code>, or <code>declined</code> when the model refused.</p>
+<p>Problems look like <code>{&quot;id&quot;: &quot;...&quot;, &quot;error&quot;: {&quot;code&quot;: &quot;budget_exhausted&quot;, &quot;message&quot;: &quot;...&quot;}}</code>:</p>
+<div class="scroll"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>400</td><td><code>invalid_request</code></td><td>The body is wrong. The message says where</td></tr><tr><td>401</td><td><code>unknown_key</code></td><td>The key is missing or not known</td></tr><tr><td>402</td><td><code>budget_exhausted</code></td><td>The call might not fit in today&#39;s budget</td></tr><tr><td>403</td><td><code>model_not_allowed</code></td><td>This key may not use this model name</td></tr><tr><td>422</td><td><code>rejected_by_provider</code></td><td>The provider says the request is not valid</td></tr><tr><td>429</td><td><code>rate_limited</code></td><td>Too many requests. <code>Retry-After</code> says when to try again</td></tr><tr><td>503</td><td><code>providers_unavailable</code></td><td>Every provider failed or is paused</td></tr></tbody></table></div>
+
+<h2 id="admin-addresses">Admin addresses</h2>
+<p>All need <code>Authorization: Bearer</code> with the value of <code>GATEWAY_ADMIN_KEY</code>. Without that variable they stay shut.</p>
+<div class="scroll"><table><thead><tr><th>Address</th><th>Purpose</th></tr></thead><tbody><tr><td><code>GET /admin/status</code></td><td>Budgets, providers, running requests and the latest usage records</td></tr><tr><td><code>POST /admin/apps</code></td><td>Adds an application: <code>name</code>, <code>dailyBudget</code>, <code>requestsPerMinute</code>, <code>burst</code>, <code>models</code>. Returns its key once</td></tr><tr><td><code>DELETE /admin/apps/{id}</code></td><td>Removes an application</td></tr><tr><td><code>PUT /admin/simulated/{name}</code></td><td>Changes a simulated provider: <code>delayMs</code>, <code>fault</code>, <code>faultShare</code></td></tr></tbody></table></div>
+<p><code>fault</code> is <code>None</code>, <code>ServerError</code>, <code>RateLimited</code>, <code>Hangs</code> or <code>RejectsRequest</code>.</p>
+
+<p class="next"><a href="../run/">Back: Run it</a><a href="../failures/">Next: Failures and storage</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

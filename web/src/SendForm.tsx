@@ -67,7 +67,7 @@ export function SendForm({ status, byKey, send, choose, simulate, reset }: Props
   };
 
   return (
-    <form onSubmit={submit}>
+    <form className="panel stack" onSubmit={submit}>
       <h2>Send a request</h2>
       <div className="pair">
         <label>
@@ -106,19 +106,21 @@ export function SendForm({ status, byKey, send, choose, simulate, reset }: Props
       </button>
       <fieldset disabled={!ready}>
         <legend>Or run an example</legend>
-        <button type="button" onClick={() => void run(breakFirst)}>
-          Break the first provider
-        </button>
-        <button type="button" onClick={() => void run(burst)}>
-          Send {BURST} requests
-        </button>
-        <button type="button" onClick={() => void run(twice)}>
-          Ask the same thing twice
-        </button>
+        <div className="row">
+          <button type="button" onClick={() => void run(breakFirst)}>
+            Break the first provider
+          </button>
+          <button type="button" onClick={() => void run(burst)}>
+            Send {BURST} requests
+          </button>
+          <button type="button" onClick={() => void run(twice)}>
+            Ask the same thing twice
+          </button>
+        </div>
       </fieldset>
       <p role="status">{summary}</p>
       {reset && (
-        <button type="button" className="quiet" disabled={busy} onClick={reset}>
+        <button type="button" className="plain" disabled={busy} onClick={reset}>
           Start again with fresh budgets
         </button>
       )}

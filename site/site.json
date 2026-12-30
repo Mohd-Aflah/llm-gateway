@@ -1,0 +1,31 @@
+{
+  "name": "LLM Gateway",
+  "description": "One address for every language model: keys, budgets that hold, rate limits, saved answers and a second provider when the first one fails.",
+  "url": "https://gateway.aflah.xyz/",
+  "repo": "https://github.com/Mohd-Aflah/llm-gateway",
+  "hue": 210,
+  "note": "The three providers here are simulated. No model is called and no money is spent.",
+  "packages": "web",
+  "out": "web/public",
+  "index": "web/index.html",
+  "nav": [
+    {
+      "name": "Gateway",
+      "items": [
+        { "label": "Send a request", "icon": "send", "view": "send" },
+        { "label": "Budgets", "icon": "wallet", "view": "budgets" },
+        { "label": "Requests", "icon": "list", "view": "requests" }
+      ]
+    },
+    { "name": "Proof", "items": [{ "label": "Measurements", "icon": "gauge", "view": "measured" }] }
+  ],
+  "docs": [
+    { "slug": "overview", "title": "Overview", "lead": "What the gateway does, why it exists and how one request passes through it.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
+    { "slug": "run", "title": "Run it", "lead": "Start the server, add an application and send the first request.", "parts": [["README.md", "Run it"], ["docs/DOCUMENTATION.md", "Settings"], ["docs/DOCUMENTATION.md", "The Claude provider"]] },
+    { "slug": "api", "title": "API", "lead": "Every address, field and error of the server.", "parts": [["docs/DOCUMENTATION.md", "Sending a request"], ["docs/DOCUMENTATION.md", "Admin addresses"]] },
+    { "slug": "failures", "title": "Failures and storage", "lead": "Which failures move on to the next provider, what they cost, and what survives a restart.", "parts": [["docs/DOCUMENTATION.md", "Which failures move on"], ["docs/DOCUMENTATION.md", "Storage"]] },
+    { "slug": "measurements", "title": "Measurements", "lead": "How much time the gateway adds, whether a budget holds under a burst, and how both were measured.", "parts": [["README.md", "Measured"], ["docs/DOCUMENTATION.md", "How the measurements work"]] },
+    { "slug": "code", "title": "Code and tests", "lead": "Where everything is and how to test it.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
+    { "slug": "limits", "title": "Safety and limits", "lead": "What protects the server, and what the gateway does not do.", "parts": [["docs/DOCUMENTATION.md", "Safety"], ["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
+  ]
+}

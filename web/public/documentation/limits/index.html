@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" style="--h:210">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety and limits | LLM Gateway</title>
+<meta name="description" content="What protects the server, and what the gateway does not do.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://gateway.aflah.xyz/documentation/limits/">
+<meta property="og:title" content="Safety and limits | LLM Gateway"><meta property="og:description" content="What protects the server, and what the gateway does not do."><meta property="og:image" content="https://gateway.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> LLM Gateway</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> LLM Gateway</a>
+  <nav aria-label="Main">
+    <div><p>Gateway</p><a href="../../" data-for="send"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></svg> Send a request</a><a href="../../#budgets" data-for="budgets"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"/></svg> Budgets</a><a href="../../#requests" data-for="requests"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z"/></svg> Requests</a></div>
+    <div><p>Proof</p><a href="../../#measured" data-for="measured"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z"/></svg> Measurements</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/llm-gateway"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>The three providers here are simulated. No model is called and no money is spent.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../api/">API</a><a href="../failures/">Failures and storage</a><a href="../measurements/">Measurements</a><a href="../code/">Code and tests</a><a href="../limits/" aria-current="page">Safety and limits</a></aside>
+<article class="prose">
+<h1>Safety and limits</h1>
+<p class="lead">What protects the server, and what the gateway does not do.</p>
+<h2 id="safety">Safety</h2>
+<ul>
+<li>The server listens on 127.0.0.1 and answers only to the host names in <code>AllowedHosts</code>, which stops other websites reaching it through a changed name.</li>
+<li>Bodies are limited to 1 MB. Errors never include internal details.</li>
+<li>Application keys are 256 random bits. The admin key needs at least 16 characters and there is no limit on guesses, so use a long random one.</li>
+<li>The dashboard keeps the admin key in memory only.</li>
+</ul>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The Claude connection is tested against a stand-in and has not been run with a real API key</li>
+<li>The budget guarantee depends on correct prices in the settings, and on a token never standing for less than one byte of text</li>
+<li>Money set aside for running calls cannot be used by others, so in a burst some requests are refused that would have fitted at their real cost</li>
+<li>Calls that time out count at their highest possible cost, so a slow provider can use up a budget faster than its real bill</li>
+<li>Run one gateway for each database. A lock file stops a second one from starting on it</li>
+<li>A power cut can lose the last few entries in the database. A crash of the program alone does not</li>
+<li>Saved answers, rate limits and breaker states are kept in memory, so a restart clears them</li>
+<li>Two identical requests at the same moment are both sent, because neither has a saved answer yet</li>
+<li>Replies are sent whole. There is no streaming, and no tools or images</li>
+<li>The server listens on your own computer over plain HTTP. Put it behind HTTPS before other machines use it</li>
+<li>The measurements use a stand-in provider on the same computer, so they leave out real network conditions</li>
+</ul>
+
+<h2 id="credits">Credits</h2>
+<ul>
+<li>Typeface <a href="https://github.com/uswds/public-sans">Public Sans</a>, SIL Open Font Licence, and icons from <a href="https://phosphoricons.com">Phosphor</a>, MIT</li>
+<li><a href="https://github.com/dotnet/aspnetcore">ASP.NET Core and .NET</a>, MIT</li>
+<li><a href="https://github.com/anthropics/anthropic-sdk-csharp">Anthropic C# SDK</a>, MIT</li>
+<li><a href="https://sqlite.org">SQLite</a>, public domain, through <a href="https://github.com/dotnet/efcore">Microsoft.Data.Sqlite</a>, MIT</li>
+<li><a href="https://react.dev">React</a>, MIT, and <a href="https://xunit.net">xUnit</a>, Apache 2.0</li>
+<li>Providers, models, applications and messages in the demo are invented</li>
+</ul>
+
+<h2 id="licence-and-copyright">Licence and copyright</h2>
+<p>Copyright © 2026 Mohammed Aflah (<a href="https://aflah.xyz">aflah.xyz</a>). Released under the <a href="https://github.com/Mohd-Aflah/llm-gateway/blob/main/LICENSE">MIT Licence</a>. Third-party parts keep their own licences.</p>
+
+<p class="next"><a href="../code/">Back: Code and tests</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

@@ -1,5 +1,6 @@
 // The latest requests. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 
+import { Head } from './Head';
 import { dollars, outcomeName } from './route';
 import type { UsageRecord } from './types';
 
@@ -11,13 +12,15 @@ interface Props {
 
 export function Register({ records, shown, choose }: Props) {
   return (
-    <section>
-      <h2>Request register</h2>
-      <p className="note">
+    <section data-view="requests">
+      <Head title="Requests">
         The latest requests, newest first. Messages are not kept unless the settings ask for it. Choose a time to see
-        that route.
-      </p>
-      <div className="scroll register">
+        the way of that request.
+      </Head>
+      {!records.length && (
+        <p className="note">No request yet. Send one and it will stand here with its result and cost.</p>
+      )}
+      <div className="panel scroll" hidden={!records.length}>
         <table>
           <thead>
             <tr>
@@ -36,11 +39,11 @@ export function Register({ records, shown, choose }: Props) {
                 <th scope="row">
                   <button
                     type="button"
-                    className="quiet"
+                    className="plain"
                     aria-pressed={record.id === shown}
                     onClick={() => {
                       choose(record.id);
-                      scrollTo({ top: 0 });
+                      location.hash = 'send';
                     }}
                   >
                     {new Date(record.at).toLocaleTimeString()}

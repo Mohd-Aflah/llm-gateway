@@ -2,9 +2,13 @@
 
 One HTTP address that applications call instead of calling language model providers directly. It checks who is asking, keeps each application inside its daily budget, and moves to another provider when one fails. Written in C# with ASP.NET Core, with a React dashboard.
 
-![LLM Gateway screenshot](docs/screenshot.png)
+![The way of one request through the gateway](docs/pictures/request.png)
 
-**Live demo:** https://gateway.aflah.xyz/
+**Live:** https://gateway.aflah.xyz/ · **Documentation:** https://gateway.aflah.xyz/documentation/
+
+| Budgets after 40 requests at once | Measured time and budget, dark theme | Documentation in the site |
+|---|---|---|
+| ![Budgets after 40 requests at once](docs/pictures/budgets.png) | ![Measured time and budget, dark theme](docs/pictures/measurements-dark.png) | ![Documentation in the site](docs/pictures/documentation.png) |
 
 ## Features
 
@@ -79,6 +83,8 @@ With both parts built, `bash tests/smoke.sh` starts the real server and sends it
 
 ## How it works
 
+![Architecture of LLM Gateway](docs/architecture.svg)
+
 1. The key is hashed and looked up. The application must be allowed to use the model name.
 2. A token bucket checks the rate. It allows a short burst and refills steadily.
 3. If this application asked exactly the same before, the saved answer is returned at no cost.
@@ -87,8 +93,6 @@ With both parts built, `bash tests/smoke.sh` starts the real server and sends it
 6. If a call was sent but no answer came back, it may still be billed, so the whole amount counts as spent.
 
 The rules live in `src/Gateway.Core`, which knows nothing about HTTP or files. Time and randomness are passed in, so the tests control the clock.
-
-More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 ## Limits
 
@@ -104,13 +108,27 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 - The server listens on your own computer over plain HTTP. Put it behind HTTPS before other machines use it
 - The measurements use a stand-in provider on the same computer, so they leave out real network conditions
 
+## Documentation
+
+| Page | What it answers |
+|---|---|
+| [Overview](https://gateway.aflah.xyz/documentation/overview/) | What the gateway does, why it exists and how one request passes through it. |
+| [Run it](https://gateway.aflah.xyz/documentation/run/) | Start the server, add an application and send the first request. |
+| [API](https://gateway.aflah.xyz/documentation/api/) | Every address, field and error of the server. |
+| [Failures and storage](https://gateway.aflah.xyz/documentation/failures/) | Which failures move on to the next provider, what they cost, and what survives a restart. |
+| [Measurements](https://gateway.aflah.xyz/documentation/measurements/) | How much time the gateway adds, whether a budget holds under a burst, and how both were measured. |
+| [Code and tests](https://gateway.aflah.xyz/documentation/code/) | Where everything is and how to test it. |
+| [Safety and limits](https://gateway.aflah.xyz/documentation/limits/) | What protects the server, and what the gateway does not do. |
+
+The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
+
 ## Credits
 
+- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
 - [ASP.NET Core and .NET](https://github.com/dotnet/aspnetcore), MIT
 - [Anthropic C# SDK](https://github.com/anthropics/anthropic-sdk-csharp), MIT
 - [SQLite](https://sqlite.org), public domain, through [Microsoft.Data.Sqlite](https://github.com/dotnet/efcore), MIT
 - [React](https://react.dev), MIT, and [xUnit](https://xunit.net), Apache 2.0
-- Typeface: Sofia Sans Semi Condensed, SIL Open Font Licence
 - Providers, models, applications and messages in the demo are invented
 
 ## Support

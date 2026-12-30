@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import type { Link } from './link';
+import { Head } from './Head';
 import { dollars } from './route';
 import type { AppStatus, Status } from './types';
 
@@ -15,16 +16,15 @@ interface Props {
 
 export function Apps({ status, addApp, removeApp, refresh }: Props) {
   return (
-    <section>
-      <h2>Budgets today</h2>
-      <p className="note">
+    <section data-view="budgets" className="stack">
+      <Head title="Budgets today">
         Before each call the gateway sets aside the most it can cost. Afterwards only the real cost stays spent. The day
         ends at midnight UTC.
-      </p>
+      </Head>
       {status.apps.map((app) => (
         <Budget key={app.id} app={app}>
           {removeApp && (
-            <button type="button" className="quiet" onClick={() => void removeApp(app.id, app.policy.name)}>
+            <button type="button" className="plain" onClick={() => void removeApp(app.id, app.policy.name)}>
               Remove {app.policy.name}
             </button>
           )}
@@ -39,7 +39,7 @@ function Budget({ app, children }: { app: AppStatus; children: React.ReactNode }
   const { policy, spent, reserved } = app;
   const share = (amount: number) => `${Math.min(100, (100 * amount) / policy.dailyBudget)}%`;
   return (
-    <div className="budget">
+    <div className="budget panel">
       <h3>{policy.name}</h3>
       <div className="bar" aria-hidden="true">
         <span className="spent" style={{ width: share(spent) }} />
@@ -84,7 +84,7 @@ function AddApp({ models, add, refresh }: AddProps) {
   };
 
   return (
-    <form className="add" onSubmit={submit}>
+    <form className="add panel stack" onSubmit={submit}>
       <h3>Add an application</h3>
       <div className="fields">
         <label>

@@ -1,7 +1,7 @@
-// The track panel: one request drawn as a route. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
+// The way of one request, drawn as a line through the checks to a provider. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 
 import { useSyncExternalStore } from 'react';
-import { CHECKS, lamps, outcomeName, providerNow, readPath, type Check, type Light, type Point } from './route';
+import { CHECKS, outcomeName, providerNow, readPath, type Check, type Light, type Point } from './route';
 import type { Fault, ProviderStatus, Running, Simulation, Status, UsageRecord } from './types';
 
 const CHECK_NAMES: Record<Check, string> = { key: 'Key', rate: 'Rate', saved: 'Saved answer', budget: 'Budget' };
@@ -22,7 +22,7 @@ interface Layout {
   branch: (i: number) => Point[];
 }
 
-/** Points joined by straight track. */
+/** Points joined by straight lines. */
 const line = (...points: Point[]) => points;
 
 /** On a wide screen the route runs from left to right. */
@@ -62,7 +62,7 @@ function tall(providers: number): Layout {
   };
 }
 
-const wideScreen = matchMedia('(min-width: 68rem)');
+const wideScreen = matchMedia('(min-width: 84rem)');
 const useWide = () =>
   useSyncExternalStore(
     (changed) => {
@@ -76,15 +76,12 @@ function Track({ points, light }: { points: Point[]; light: Light }) {
   return (
     <g className={`track ${light}`}>
       <polyline points={points.join(' ')} />
-      {lamps(points).map(({ x, y, angle }, i) => (
-        <rect key={i} x={-7} y={-2.5} width={14} height={5} transform={`translate(${x} ${y}) rotate(${angle})`} />
-      ))}
     </g>
   );
 }
 
 function Signal({ at: [x, y], light }: { at: Point; light: string }) {
-  return <circle className={`signal ${light}`} cx={x} cy={y} r={11} />;
+  return <circle className={`signal ${light}`} cx={x} cy={y} r={9} />;
 }
 
 interface Props {
@@ -107,7 +104,7 @@ export function Panel({ status, shown, simulate }: Props) {
     .sort((a, b) => Number(a.light !== 'off') - Number(b.light !== 'off'));
 
   return (
-    <section className="panel" aria-label="Route of the latest request">
+    <section className="route panel" aria-label="Way of the latest request">
       <svg width={layout.width} height={layout.height} role="img" aria-label={describe(shown, path)}>
         {branches.map(({ points, light }, i) => (
           <Track key={i} points={points} light={light} />
@@ -123,7 +120,7 @@ export function Panel({ status, shown, simulate }: Props) {
             <Signal key={provider.name} at={layout.branch(i)[layout.branch(i).length - 2]} light="stopped" />
           ) : null,
         )}
-        <circle className="button" cx={layout.trunk[0][0]} cy={layout.trunk[0][1]} r={13} />
+        <circle className="button" cx={layout.trunk[0][0]} cy={layout.trunk[0][1]} r={9} />
         {layout.checks.map((at, i) => (
           <Signal key={i} at={at} light={path.checks[CHECKS[i]]} />
         ))}

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['web/**', 'src/Gateway.Core/**', 'src/Gateway.Browser/**', 'results/**', '.github/workflows/pages.yml']
+    paths: ['web/**', 'src/Gateway.Core/**', 'src/Gateway.Browser/**', 'results/**', 'site/**', 'docs/**', 'README.md', '.github/workflows/pages.yml']
   workflow_call:
 permissions: {}
 concurrency: pages
