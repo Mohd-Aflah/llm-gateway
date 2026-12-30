@@ -125,7 +125,7 @@ The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATIO
 
 ## Credits
 
-- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
+- Typefaces: see `web/public/kit/FONTS.md`. Icons: [Phosphor](https://phosphoricons.com), MIT Licence
 - [ASP.NET Core and .NET](https://github.com/dotnet/aspnetcore), MIT
 - [Anthropic C# SDK](https://github.com/anthropics/anthropic-sdk-csharp), MIT
 - [SQLite](https://sqlite.org), public domain, through [Microsoft.Data.Sqlite](https://github.com/dotnet/efcore), MIT
