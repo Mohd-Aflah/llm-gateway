@@ -26,6 +26,7 @@
     { "slug": "failures", "title": "Failures and storage", "lead": "Which failures move on to the next provider, what they cost, and what survives a restart.", "parts": [["docs/DOCUMENTATION.md", "Which failures move on"], ["docs/DOCUMENTATION.md", "Storage"]] },
     { "slug": "measurements", "title": "Measurements", "lead": "How much time the gateway adds, whether a budget holds under a burst, and how both were measured.", "parts": [["README.md", "Measured"], ["docs/DOCUMENTATION.md", "How the measurements work"]] },
     { "slug": "code", "title": "Code and tests", "lead": "Where everything is and how to test it.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
+    { "slug": "paper", "title": "Research paper", "lead": "Setting money aside first: a gateway for language models that keeps budgets under parallel requests.", "parts": [["docs/PAPER.md", null], ["docs/PAPER.md", "Abstract"], ["docs/PAPER.md", "Introduction"], ["docs/PAPER.md", "Related work"], ["docs/PAPER.md", "Method"], ["docs/PAPER.md", "Experiments"], ["docs/PAPER.md", "Results"], ["docs/PAPER.md", "Discussion"], ["docs/PAPER.md", "Limits"], ["docs/PAPER.md", "Ethics and safe use"], ["docs/PAPER.md", "Reproducing this work"], ["docs/PAPER.md", "References"]] },
     { "slug": "limits", "title": "Safety and limits", "lead": "What protects the server, and what the gateway does not do.", "parts": [["docs/DOCUMENTATION.md", "Safety"], ["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
   ]
 }

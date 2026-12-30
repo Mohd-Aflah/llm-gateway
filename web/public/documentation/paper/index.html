@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" style="--h:210">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research paper | LLM Gateway</title>
+<meta name="description" content="Setting money aside first: a gateway for language models that keeps budgets under parallel requests.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://gateway.aflah.xyz/documentation/paper/">
+<meta property="og:title" content="Research paper | LLM Gateway"><meta property="og:description" content="Setting money aside first: a gateway for language models that keeps budgets under parallel requests."><meta property="og:image" content="https://gateway.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> LLM Gateway</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> LLM Gateway</a>
+  <nav aria-label="Main">
+    <div><p>Gateway</p><a href="../../" data-for="send"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></svg> Send a request</a><a href="../../#budgets" data-for="budgets"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"/></svg> Budgets</a><a href="../../#requests" data-for="requests"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z"/></svg> Requests</a></div>
+    <div><p>Proof</p><a href="../../#measured" data-for="measured"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z"/></svg> Measurements</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/llm-gateway"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>The three providers here are simulated. No model is called and no money is spent.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../api/">API</a><a href="../failures/">Failures and storage</a><a href="../measurements/">Measurements</a><a href="../code/">Code and tests</a><a href="../paper/" aria-current="page">Research paper</a><a href="../limits/">Safety and limits</a></aside>
+<article class="prose">
+<h1>Research paper</h1>
+<p class="lead">Setting money aside first: a gateway for language models that keeps budgets under parallel requests.</p>
+<p>Mohammed Aflah, 2026. Technical report, not peer reviewed.</p>
+
+<h2 id="abstract">Abstract</h2>
+<p>Applications that call language models pay for each token, and the price of a call is known only after the answer. A gateway that checks a budget before a call and adds the cost afterwards can overspend badly when many calls run at once. This report describes a gateway that works out the most a call can cost, sets that amount aside in one locked step, and replaces it by the real cost later. It also moves to another provider when one fails, and it counts a call without an answer at its full amount, since it may still be billed. In 300 trials with 100 parallel callers, no trial overspent (95% range 0 to 1.3%), and the middle bill was 90.3% of the budget. The check-first method overspent in all 300 trials, with a middle bill of 540%. In a second test with 10,000 pairs of calls, the gateway added 0.240 ms at the median. Both tests used a stand-in provider on the same computer, and no real model was called. The method is an old idea from databases, applied to a new kind of cost.</p>
+
+<h2 id="introduction">Introduction</h2>
+<p>A company with several applications on language models has the same problems in each of them: who may call which model, how much each may spend, and what happens when a provider is down. A gateway solves these in one place.</p>
+<p>Budgets are the difficult part. The cost of a call depends on the length of the answer, which is unknown at the start. Suppose 100 requests arrive together, and each of them sees that the budget still has room. All of them are sent, and the bill is many times the budget.</p>
+<p>The questions of this report are:</p>
+<ol>
+<li>Does setting aside the highest possible cost keep the budget under a burst, also with failures and lost answers?</li>
+<li>How much of the budget stays unused because of this caution?</li>
+<li>How much time does the gateway add to a call?</li>
+</ol>
+<p>Nothing here is a new algorithm. What the project adds is a small, complete implementation with one clear rule, and a test in which the provider keeps its own bill, so the gateway is not judged by its own count.</p>
+
+<h2 id="related-work">Related work</h2>
+<p>Holding back a part of a shared amount before a transaction ends is known in databases as the escrow method, described by O&#39;Neil [1]. The budget rule here is a simple case of it.</p>
+<p>Gateways and circuit breakers are common patterns for services, and Montesi and Weber describe both [2]. A circuit breaker stops calls to a service that keeps failing and later lets one through as a trial. Dean and Barroso explain why slow answers matter in systems with many parts [3]. That is one reason for the time limits used here.</p>
+<p>Several works lower the cost of language models by choosing the model for each question. FrugalGPT asks cheap models first and stops when an answer seems good enough [4]. Hybrid LLM [5] and RouteLLM [6] learn which questions need the stronger model, and RouterBench compares such routers [7]. This gateway does not judge questions or answers. It follows a fixed order of providers and controls money and failure. A learned router could be added in front of it.</p>
+
+<h2 id="method">Method</h2>
+<p><strong>The path of a request.</strong></p>
+<pre><code>find the application by the hash of its key
+check that it may use the model name
+take one token from its rate bucket, or refuse
+return a saved answer if the same request was answered before
+for each provider in the fixed order:
+    skip it if its breaker is open
+    worst = price_in * most_input_tokens + price_out * max_tokens
+    if spent + reserved + worst &gt; budget: refuse        (locked)
+    reserved += worst                                   (same lock)
+    call the provider with a time limit
+    on an answer:         spent += real cost, reserved -= worst, return it
+    on a clean failure:   reserved -= worst, try the next provider
+    on no answer:         spent += worst,    reserved -= worst, try the next
+</code></pre>
+<p><strong>The upper limit on input tokens.</strong> A token stands for at least one byte of text. So the number of bytes, plus 16 for each message and 64 for the request, is taken as a safe limit. The limit on output tokens is set by the request.</p>
+<p><strong>The rule.</strong> At every moment, for each application and day,</p>
+<pre><code>spent + reserved &lt;= budget
+</code></pre>
+<p>The test and the addition happen under one lock, so two requests cannot both take the last part. The real bill can pass the budget only if a call costs more than its worst case. That needs a wrong price in the settings, or a token that stands for less than one byte.</p>
+<p><strong>Crashes.</strong> The charge is written to the database at its highest cost before the call and corrected afterwards. If the program stops in between, the high amount stays.</p>
+<p><strong>Which failures move on.</strong> A refusal for too many requests (429), a server error, a failed connection or a wrong key of the gateway itself leads to the next provider, and nothing is spent. A refusal of the request itself (400, 413, 422) is returned at once, because another provider would refuse it too. The meaning of the status codes follows the HTTP standard [8] and its extension [9].</p>
+<p><strong>Breaker.</strong> After three failures in a row the provider is left alone for 30 seconds. Then one trial call decides. Results from calls that began before the last change of state are ignored.</p>
+<p><strong>Rate limit.</strong> A token bucket holds a short burst and refills steadily.</p>
+<p><strong>Saved answers.</strong> The key of a saved answer is a SHA-256 hash over the application, model, limit, system text and messages, each written with its length. Answers are never shared between applications.</p>
+<p><strong>Records.</strong> Every decision is stored with its reason. The text of the messages is not kept unless this is switched on.</p>
+
+<h2 id="experiments">Experiments</h2>
+<p>Both tests ran on a shared GitHub computer (4 processors, Ubuntu 26.04.1 LTS, .NET 11.0.1) on 29 December 2026. A stand-in provider on its own local HTTP port plays the model.</p>
+<p><strong>Budget under a burst.</strong> In each of 300 trials, 100 callers start together, and each sends 8 requests in turn over HTTP for one application. The budget covers 10 calls at their highest cost. The stand-in</p>
+<ul>
+<li>takes 0 to 20 ms,</li>
+<li>fails one call in ten without billing it,</li>
+<li>bills one call in twenty but answers after the time limit,</li>
+<li>draws the length of each answer evenly between 1 and the limit of 2,000 tokens,</li>
+<li>and keeps its own bill.</li>
+</ul>
+<p>After a refusal a caller waits 25 ms. A trial counts as overspent if the bill of the stand-in is above the budget. The breaker is set so high that it does not end a trial early.</p>
+<p><strong>Comparison.</strong> The obvious method checks what is spent before a call and adds the cost after it. It runs with the same callers and calls the stand-in directly. It shows that the test can catch overspending.</p>
+<p><strong>Added time.</strong> Each pair times one direct call and one call through the real server with SQLite storage, taking turns to go first. There are 5 rounds of 2,000 pairs after 5,000 warm-up pairs each. The difference within a pair is the added time.</p>
+<p><strong>Ranges.</strong> Shares have 95% Wilson ranges [10]. Medians and 95th percentiles have ranges from ranks, which treat the pairs as independent.</p>
+
+<h2 id="results">Results</h2>
+<p><strong>Budget under a burst, 300 trials</strong></p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Trials that overspent</th><th>95% range</th><th>Middle bill</th><th>Highest bill</th></tr></thead><tbody><tr><td>Set aside first (this gateway)</td><td>0</td><td>0 to 1.3%</td><td>90.3% of the budget</td><td>99.0%</td></tr><tr><td>Check first, add afterwards</td><td>300</td><td>98.7 to 100%</td><td>540%</td><td>626%</td></tr></tbody></table></div>
+<p>The gateway&#39;s own count was below the bill of the provider in 0 of 300 trials.</p>
+<p><strong>Time of a call, 10,000 pairs, one at a time</strong></p>
+<div class="scroll"><table><thead><tr><th>Call</th><th>Median</th><th>95th percentile</th></tr></thead><tbody><tr><td>Directly to the provider</td><td>0.073 ms (0.072 to 0.073)</td><td>0.180 ms (0.178 to 0.182)</td></tr><tr><td>Through the gateway</td><td>0.314 ms (0.312 to 0.315)</td><td>0.690 ms (0.679 to 0.707)</td></tr><tr><td>Added by the gateway</td><td>0.240 ms (0.239 to 0.241)</td><td>0.523 ms (0.514 to 0.531)</td></tr><tr><td>Inside the gateway&#39;s own code, without HTTP</td><td>0.077 ms (0.076 to 0.077)</td><td>0.134 ms (0.131 to 0.138)</td></tr></tbody></table></div>
+<p>The medians of the added time in the five rounds were 0.462, 0.231, 0.231, 0.227 and 0.222 ms.</p>
+<p><span class="" style="display:block"><img src="../img/measurements-dark.png" alt="Measured time and budget, as the site shows them" loading="lazy"></span></p>
+
+<h2 id="discussion">Discussion</h2>
+<p>The first question has a clear answer in this test: the rule held in every trial, also with failed calls and lost answers. The range says that up to 1.3% of trials could still overspend by chance, but the rule itself allows no such case as long as prices and the byte limit are right. The test is a check of the code more than of the idea.</p>
+<p>The price of caution is small here but real. The middle trial used 90.3% of the budget. The rest went to calls counted at full cost because no answer came in time, and to room that no worst case would fit into. In a burst, some requests are refused that would have fitted at their real cost.</p>
+<p>The size of the overspending without a reservation depends on the test. With 100 callers and room for 10 worst cases it is large by design. With one caller it would hardly occur. The result shows a risk, not a typical loss.</p>
+<p>The added time of about a quarter of a millisecond is small beside an answer from a language model, which usually takes far longer. That comparison was not measured here, since no model was called. The first round was twice as slow as the later ones, even after its warm-up calls. The narrow ranges of the table therefore understate the variation between runs, and the medians of the rounds are given for that reason.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>No real provider was used in the measurements. The connection to a real Claude model is tested against a stand-in and has not been run with a real key.</li>
+<li>The provider, the gateway and the callers shared one process and one computer. Real network conditions are missing.</li>
+<li>Time was measured one call at a time, not under load.</li>
+<li>The guarantee holds for one gateway on one database. Several gateways would need a shared ledger.</li>
+<li>A power cut can lose the last entries in the database.</li>
+<li>Calls that time out count at their highest cost, so a slow provider can use up a budget faster than its real bill.</li>
+<li>No streaming, no tools and no images.</li>
+<li>The breaker and the change of provider are covered by unit tests. Their effect on availability was not measured.</li>
+</ul>
+
+<h2 id="ethics-and-safe-use">Ethics and safe use</h2>
+<p>The gateway sees every message that passes through it. It therefore keeps only decisions and costs by default, and saved answers are separate for each application. Only a hash of each key is stored.</p>
+<p>The server listens on the local computer over plain HTTP. Before other machines use it, it needs HTTPS in front. A budget is a limit on money, and it does not judge what the models are used for.</p>
+<p>Providers, models, applications and messages in the demo are invented.</p>
+
+<h2 id="reproducing-this-work">Reproducing this work</h2>
+<p>With the .NET 11 SDK and Node.js 20 or newer:</p>
+<pre><code>dotnet test
+cd web &amp;&amp; npm install &amp;&amp; npm test
+dotnet run -c Release --project measure/Gateway.Measure -- results/measurements.json
+</code></pre>
+<p>The workflow <code>.github/workflows/measure.yml</code> runs the measurement on GitHub and saves <code>results/measurements.json</code>, from which all numbers here are taken. The delays, failures and answer lengths of the stand-in come from an unseeded random source, so a new run gives slightly different shares. The single times of the 10,000 pairs are not stored, only their summary.</p>
+
+<h2 id="references">References</h2>
+<ol>
+<li>P. E. O&#39;Neil. The Escrow transactional method. ACM Transactions on Database Systems 11(4), 405-430, 1986. <a href="https://doi.org/10.1145/7239.7265">https://doi.org/10.1145/7239.7265</a></li>
+<li>F. Montesi, J. Weber. Circuit Breakers, Discovery, and API Gateways in Microservices. 2016. <a href="https://arxiv.org/abs/1609.05830">https://arxiv.org/abs/1609.05830</a></li>
+<li>J. Dean, L. A. Barroso. The tail at scale. Communications of the ACM 56(2), 74-80, 2013. <a href="https://doi.org/10.1145/2408776.2408794">https://doi.org/10.1145/2408776.2408794</a></li>
+<li>L. Chen, M. Zaharia, J. Zou. FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance. 2023. <a href="https://arxiv.org/abs/2305.05176">https://arxiv.org/abs/2305.05176</a></li>
+<li>D. Ding, A. Mallick, C. Wang, R. Sim, S. Mukherjee, V. Ruhle, L. V. S. Lakshmanan, A. H. Awadallah. Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing. 2024. <a href="https://arxiv.org/abs/2404.14618">https://arxiv.org/abs/2404.14618</a></li>
+<li>I. Ong, A. Almahairi, V. Wu, W.-L. Chiang, T. Wu, J. E. Gonzalez, M. W. Kadous, I. Stoica. RouteLLM: Learning to Route LLMs with Preference Data. 2024. <a href="https://arxiv.org/abs/2406.18665">https://arxiv.org/abs/2406.18665</a></li>
+<li>Q. J. Hu, J. Bieker, X. Li, N. Jiang, B. Keigwin, G. Ranganath, K. Keutzer, S. K. Upadhyay. RouterBench: A Benchmark for Multi-LLM Routing System. 2024. <a href="https://arxiv.org/abs/2403.12031">https://arxiv.org/abs/2403.12031</a></li>
+<li>R. Fielding, M. Nottingham, J. Reschke (editors). HTTP Semantics. RFC 9110, 2022. <a href="https://doi.org/10.17487/RFC9110">https://doi.org/10.17487/RFC9110</a></li>
+<li>M. Nottingham, R. Fielding. Additional HTTP Status Codes. RFC 6585, 2012. <a href="https://doi.org/10.17487/RFC6585">https://doi.org/10.17487/RFC6585</a></li>
+<li>E. B. Wilson. Probable Inference, the Law of Succession, and Statistical Inference. Journal of the American Statistical Association 22(158), 209-212, 1927. <a href="https://doi.org/10.1080/01621459.1927.10502953">https://doi.org/10.1080/01621459.1927.10502953</a></li>
+</ol>
+
+<p class="next"><a href="../code/">Back: Code and tests</a><a href="../limits/">Next: Safety and limits</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

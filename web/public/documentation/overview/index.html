@@ -30,12 +30,12 @@
 </div>
 <main id="main" tabindex="-1">
 <div class="docs">
-<aside aria-label="Documentation"><a href="../overview/" aria-current="page">Overview</a><a href="../run/">Run it</a><a href="../api/">API</a><a href="../failures/">Failures and storage</a><a href="../measurements/">Measurements</a><a href="../code/">Code and tests</a><a href="../limits/">Safety and limits</a></aside>
+<aside aria-label="Documentation"><a href="../overview/" aria-current="page">Overview</a><a href="../run/">Run it</a><a href="../api/">API</a><a href="../failures/">Failures and storage</a><a href="../measurements/">Measurements</a><a href="../code/">Code and tests</a><a href="../paper/">Research paper</a><a href="../limits/">Safety and limits</a></aside>
 <article class="prose">
 <h1>Overview</h1>
 <p class="lead">What the gateway does, why it exists and how one request passes through it.</p>
 <p>One HTTP address that applications call instead of calling language model providers directly. It checks who is asking, keeps each application inside its daily budget, and moves to another provider when one fails. Written in C# with ASP.NET Core, with a React dashboard.</p>
-<p><strong>Live:</strong> <a href="https://gateway.aflah.xyz/">https://gateway.aflah.xyz/</a> · <strong>Documentation:</strong> <a href="https://gateway.aflah.xyz/documentation/">https://gateway.aflah.xyz/documentation/</a></p>
+<p><strong>Live:</strong> <a href="https://gateway.aflah.xyz/">https://gateway.aflah.xyz/</a> · <strong>Documentation:</strong> <a href="https://gateway.aflah.xyz/documentation/">https://gateway.aflah.xyz/documentation/</a> · <strong>Paper:</strong> <a href="../paper/">docs/PAPER.md</a></p>
 <div class="scroll"><table><thead><tr><th>Budgets after 40 requests at once</th><th>Measured time and budget, dark theme</th><th>Documentation in the site</th></tr></thead><tbody><tr><td><span class="" style="display:block"><img src="../img/budgets.png" alt="Budgets after 40 requests at once" loading="lazy"></span></td><td><span class="" style="display:block"><img src="../img/measurements-dark.png" alt="Measured time and budget, dark theme" loading="lazy"></span></td><td><span class="" style="display:block"><img src="../img/documentation.png" alt="Documentation in the site" loading="lazy"></span></td></tr></tbody></table></div>
 
 <h2 id="features">Features</h2>

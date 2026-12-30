@@ -30,12 +30,12 @@
 </div>
 <main id="main" tabindex="-1">
 <div class="docs">
-<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../api/">API</a><a href="../failures/">Failures and storage</a><a href="../measurements/">Measurements</a><a href="../code/" aria-current="page">Code and tests</a><a href="../limits/">Safety and limits</a></aside>
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../api/">API</a><a href="../failures/">Failures and storage</a><a href="../measurements/">Measurements</a><a href="../code/" aria-current="page">Code and tests</a><a href="../paper/">Research paper</a><a href="../limits/">Safety and limits</a></aside>
 <article class="prose">
 <h1>Code and tests</h1>
 <p class="lead">Where everything is and how to test it.</p>
 <h2 id="files">Files</h2>
-<div class="scroll"><table><thead><tr><th>Folder</th><th>Purpose</th></tr></thead><tbody><tr><td><code>src/Gateway.Core</code></td><td>All the rules. <code>ModelGateway.cs</code> is the path of one request, <code>BudgetLedger.cs</code> is the budget</td></tr><tr><td><code>src/Gateway.Server</code></td><td>HTTP addresses, SQLite storage and the Claude provider</td></tr><tr><td><code>src/Gateway.Browser</code></td><td>The same Core compiled to WebAssembly for the demo</td></tr><tr><td><code>web</code></td><td>The React page. <code>npm run build</code> makes the dashboard, <code>bash web/engine.sh</code> and <code>npm run build:demo</code> make the demo</td></tr><tr><td><code>site</code></td><td>Menu, address and chapters of the web page, and <code>build.mjs</code>, which writes the documentation pages</td></tr><tr><td><code>tests</code></td><td>xUnit tests and the smoke test</td></tr><tr><td><code>measure</code></td><td>The measurements</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Folder</th><th>Purpose</th></tr></thead><tbody><tr><td><code>src/Gateway.Core</code></td><td>All the rules. <code>ModelGateway.cs</code> is the path of one request, <code>BudgetLedger.cs</code> is the budget</td></tr><tr><td><code>src/Gateway.Server</code></td><td>HTTP addresses, SQLite storage and the Claude provider</td></tr><tr><td><code>src/Gateway.Browser</code></td><td>The same Core compiled to WebAssembly for the demo</td></tr><tr><td><code>web</code></td><td>The React page. <code>npm run build</code> makes the dashboard, <code>bash web/engine.sh</code> and <code>npm run build:demo</code> make the demo</td></tr><tr><td><code>site</code></td><td>Menu, address and chapters of the web page, and <code>build.mjs</code>, which writes the documentation pages</td></tr><tr><td><code>docs/PAPER.md</code></td><td>The research paper: question, method, data, results, limits and references</td></tr><tr><td><code>tests</code></td><td>xUnit tests and the smoke test</td></tr><tr><td><code>measure</code></td><td>The measurements</td></tr></tbody></table></div>
 
 <h2 id="test-it">Test it</h2>
 <pre><code class="language-bash">dotnet test
@@ -43,7 +43,7 @@ cd web &amp;&amp; npm install &amp;&amp; npm test
 </code></pre>
 <p>With both parts built, <code>bash tests/smoke.sh</code> starts the real server and sends it a request. To repeat the measurements: <code>dotnet run -c Release --project measure/Gateway.Measure -- results/measurements.json</code>.</p>
 
-<p class="next"><a href="../measurements/">Back: Measurements</a><a href="../limits/">Next: Safety and limits</a></p>
+<p class="next"><a href="../measurements/">Back: Measurements</a><a href="../paper/">Next: Research paper</a></p>
 </article>
 </div>
 </main>

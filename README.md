@@ -4,7 +4,7 @@ One HTTP address that applications call instead of calling language model provid
 
 ![The way of one request through the gateway](docs/pictures/request.png)
 
-**Live:** https://gateway.aflah.xyz/ · **Documentation:** https://gateway.aflah.xyz/documentation/
+**Live:** https://gateway.aflah.xyz/ · **Documentation:** https://gateway.aflah.xyz/documentation/ · **Paper:** [docs/PAPER.md](docs/PAPER.md)
 
 | Budgets after 40 requests at once | Measured time and budget, dark theme | Documentation in the site |
 |---|---|---|
@@ -119,6 +119,7 @@ The rules live in `src/Gateway.Core`, which knows nothing about HTTP or files. T
 | [Measurements](https://gateway.aflah.xyz/documentation/measurements/) | How much time the gateway adds, whether a budget holds under a burst, and how both were measured. |
 | [Code and tests](https://gateway.aflah.xyz/documentation/code/) | Where everything is and how to test it. |
 | [Safety and limits](https://gateway.aflah.xyz/documentation/limits/) | What protects the server, and what the gateway does not do. |
+| [Research paper](https://gateway.aflah.xyz/documentation/paper/) | Question, method, data, results, failures and references. |
 
 The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
 
