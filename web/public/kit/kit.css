@@ -1,8 +1,8 @@
 /* The shared frame of the projects on aflah.xyz: sidebar, themes, tables, forms and documentation.
    Copyright (c) 2026 Mohammed Aflah. Each site sets --h, its hue. Good, warning and bad keep their colours everywhere. */
 @font-face { font-family: "Public Sans"; src: url("public-sans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:where(html) { --h: 220; }
 :root {
-  --h: 220;
   --page: oklch(0.966 0.006 var(--h)); --surface: #fff; --sunken: oklch(0.938 0.01 var(--h));
   --ink: oklch(0.25 0.025 var(--h)); --soft: oklch(0.475 0.025 var(--h)); --line: oklch(0.88 0.013 var(--h)); --strong-line: oklch(0.6 0.022 var(--h));
   --brand: oklch(0.43 0.095 var(--h)); --brand-ink: #fff; --brand-wash: oklch(0.925 0.032 var(--h)); --bar-soft: oklch(0.76 0.045 var(--h));

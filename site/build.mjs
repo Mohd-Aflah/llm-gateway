@@ -115,6 +115,9 @@ write(path.join(out, "documentation/index.html"), `<!doctype html>\n<html lang="
 write(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", ...pages.map((p) => `documentation/${p.slug}/`)].map((a) => `  <url><loc>${site.url}${a}</loc></url>`).join("\n")}\n</urlset>\n`);
 write(path.join(out, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);
 
+const clash = views.filter((v) => fs.readFileSync(at(site.index), "utf8").includes(`id="${v}"`));
+if (clash.length) throw new Error(`${site.index} uses the view name "${clash[0]}" as an id too, so the browser would scroll to it`);
+
 // The start page keeps its own content. Only what stands between the marks is written here.
 const file = at(site.index), start = fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n");
 const put = (text, name, value) => { const marks = new RegExp(`<!-- ${name} -->[^]*?<!-- end of ${name} -->`); if (!marks.test(text)) throw new Error(`${site.index} has no place for "${name}"`); return text.replace(marks, () => `<!-- ${name} -->\n${value}\n<!-- end of ${name} -->`); };
