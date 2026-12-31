@@ -44,3 +44,35 @@ test('provider and money wording', () => {
   expect(dollars(2)).toBe('$2.00');
   expect(outcomeName('BudgetExhausted')).toBe('Refused, over budget');
 });
+
+test('a line that answers after another failed is the only one lit', () => {
+  const path = readPath(
+    steps(
+      ['BudgetReserved'],
+      ['ProviderCalled', 'A'],
+      ['ProviderFailed', 'A'],
+      ['BudgetReserved'],
+      ['ProviderCalled', 'B'],
+      ['ProviderAnswered', 'B'],
+    ),
+  );
+  expect(path.providers).toEqual({ A: 'stopped', B: 'set' });
+  expect(path.fromSaved).toBe(false);
+});
+
+test('a budget that runs out after a failed call stops the route at the budget', () => {
+  const path = readPath(
+    steps(['KeyAccepted'], ['BudgetReserved'], ['ProviderCalled', 'A'], ['ProviderFailed', 'A'], ['BudgetRefused']),
+  );
+  expect(path.checks).toEqual({ key: 'set', rate: 'off', saved: 'off', budget: 'stopped' });
+  expect(path.providers).toEqual({ A: 'stopped' });
+});
+
+test('wording for a provider that is failing, on trial or ready for one', () => {
+  const provider = { state: 'Closed', failures: 2, retryInSeconds: 0 } as ProviderStatus;
+  expect(providerNow(provider)).toBe('In use, 2 failed in a row');
+  expect(providerNow({ ...provider, state: 'HalfOpen' })).toBe('Trial call now');
+  expect(providerNow({ ...provider, state: 'Open' })).toBe('Ready for a trial call');
+  expect(dollars(1)).toBe('$1.00');
+  expect(outcomeName('SomethingNew')).toBe('SomethingNew');
+});
