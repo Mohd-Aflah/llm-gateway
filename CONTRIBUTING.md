@@ -33,7 +33,6 @@ bash tests/smoke.sh
 
 - The tests need no key, no secret and no network. Keep it that way. Use the simulated providers and the fake clock.
 - Name a test as a sentence that says what must hold, such as `A_refused_request_does_not_use_up_the_refill`.
-- For a fault, write the failing test first and then the fix.
 
 ## What a change starts on `main`
 
