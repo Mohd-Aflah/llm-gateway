@@ -99,6 +99,18 @@ public class BudgetTests
     }
 
     [Fact]
+    public async Task The_next_provider_is_not_called_when_a_failed_call_used_up_the_budget()
+    {
+        var request = World.Ask();
+        var world = new World(World.WorstCase(request) * 1.5m);
+        world.First.Answer = Scripted.Fails(Failure.NoAnswer);
+        var result = await world.Send(request);
+        Assert.Equal((Outcome.BudgetExhausted, World.WorstCase(request)), (result.Outcome, result.Cost));
+        Assert.Equal(0, world.Second.Calls);
+        Assert.Equal((World.WorstCase(request), 0m), (world.Status.Spent, world.Status.Reserved));
+    }
+
+    [Fact]
     public async Task Hanging_up_counts_the_worst_case_and_is_recorded()
     {
         var world = new World();

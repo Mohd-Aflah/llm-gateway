@@ -96,11 +96,59 @@ public class RoutingTests
     }
 
     [Fact]
+    public async Task Hanging_up_is_not_held_against_the_provider()
+    {
+        var world = new World();
+        world.First.Answer = Scripted.Hangs;
+        for (var i = 0; i < 5; i++) await HangUp(world);
+        var first = world.Gateway.Status().Providers[0];
+        Assert.Equal((BreakerState.Closed, 0, 5), (first.State, first.Failures, world.First.Calls));
+    }
+
+    [Fact]
+    public async Task Hanging_up_during_the_trial_call_does_not_lock_the_provider_out()
+    {
+        var world = new World();
+        world.First.Answer = Scripted.Fails(Failure.ServerError);
+        for (var i = 0; i < 3; i++) await world.Send();
+        world.Clock.Advance(TimeSpan.FromSeconds(30));
+        world.First.Answer = Scripted.Hangs;
+        await HangUp(world);
+        world.First.Answer = Scripted.Works("back");
+        Assert.Equal("back", (await world.Send()).Answer?.Text);
+    }
+
+    [Fact]
+    public async Task When_every_provider_is_paused_the_refusal_says_when_the_first_trial_is()
+    {
+        var world = new World();
+        world.First.Answer = Scripted.Fails(Failure.ServerError);
+        for (var i = 0; i < 3; i++) await world.Send();
+        world.Clock.Advance(TimeSpan.FromSeconds(10));
+        world.Second.Answer = Scripted.Fails(Failure.ServerError);
+        for (var i = 0; i < 3; i++) await world.Send();
+        world.Clock.Advance(TimeSpan.FromSeconds(5));
+
+        var result = await world.Send();
+        Assert.Equal((Outcome.ProvidersUnavailable, 15.0), (result.Outcome, result.RetryAfterSeconds));
+        Assert.Equal((3, 6), (world.First.Calls, world.Second.Calls));
+        Assert.All(world.Last.Steps.Skip(3), step => Assert.Equal(StepKind.ProviderSkipped, step.Kind));
+    }
+
+    [Fact]
     public void A_route_to_an_unknown_provider_stops_the_start()
     {
         var route = new Route("fast", [new Target("nobody", "m", new Price(1, 1))]);
         var world = new World();
         Assert.Throws<ArgumentException>(() =>
             new ModelGateway([route], [world.First], world.Store, new GatewayOptions(), world.Clock));
+    }
+
+    private static async Task HangUp(World world)
+    {
+        using var stop = new CancellationTokenSource();
+        var sending = world.Send(cancel: stop.Token);
+        await stop.CancelAsync();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => sending);
     }
 }

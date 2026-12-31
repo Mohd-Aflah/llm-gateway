@@ -33,6 +33,20 @@ public class UsageTests
     }
 
     [Fact]
+    public async Task A_refusal_is_recorded_with_its_reason_but_an_unknown_key_is_not()
+    {
+        var world = new World(burst: 1);
+        await world.Send();
+        await world.Send();
+        var record = world.Last;
+        Assert.Equal((Outcome.RateLimited, StepKind.RateRefused), (record.Outcome, record.Steps[^1].Kind));
+        Assert.Contains("Too many requests", record.Message);
+
+        await world.Gateway.Send("gw_unknown", World.Ask());
+        Assert.Equal(2, world.Gateway.Status().Recent.Count);
+    }
+
+    [Fact]
     public async Task A_running_request_can_be_watched()
     {
         var world = new World();

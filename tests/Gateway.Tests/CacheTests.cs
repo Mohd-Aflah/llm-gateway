@@ -87,4 +87,21 @@ public class CacheTests
         Assert.NotNull(cache.Find("b"));
         Assert.NotNull(cache.Find("c"));
     }
+
+    [Fact]
+    public void An_answer_saved_again_is_not_removed_with_its_older_copy()
+    {
+        var clock = new FakeTimeProvider();
+        var cache = new ResponseCache(TimeSpan.FromMinutes(1), 10, clock);
+        cache.Save("a", Saved);
+        clock.Advance(TimeSpan.FromMinutes(1));
+        Assert.Null(cache.Find("a"));
+
+        // Saving clears out what has expired. The older copy of "a" goes, the new one must stay.
+        cache.Save("a", Saved);
+        cache.Save("b", Saved);
+        Assert.NotNull(cache.Find("a"));
+        clock.Advance(TimeSpan.FromMinutes(1));
+        Assert.Null(cache.Find("a"));
+    }
 }
